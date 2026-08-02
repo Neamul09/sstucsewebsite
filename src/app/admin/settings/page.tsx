@@ -1,13 +1,10 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { 
-  ArrowLeft, 
-  Settings, 
-  ShieldCheck, 
-  Globe, 
-  Mail, 
-  Power,
+import {
+  ArrowLeft,
+  ShieldCheck,
+  Globe,
   Loader2,
   Lock,
   User,
@@ -48,7 +45,7 @@ export default function AdminSettingsPage() {
           headImageUrl: data.headImageUrl || "",
         });
       }
-    } catch (error) {
+    } catch {
       toast.error("Failed to load settings");
     } finally {
       setLoading(false);
@@ -67,7 +64,7 @@ export default function AdminSettingsPage() {
       if (res.ok) {
         toast.success("Settings saved successfully");
       }
-    } catch (error) {
+    } catch {
       toast.error("Save failed");
     } finally {
       setSaving(false);

@@ -41,7 +41,7 @@ export default function AdminAchievementManagement() {
       const res = await fetch("/api/admin/achievements");
       const data = await res.json();
       if (res.ok) setAchievements(data);
-    } catch (error) {
+    } catch {
       toast.error("Failed to load achievements");
     } finally {
       setLoading(false);
@@ -62,7 +62,7 @@ export default function AdminAchievementManagement() {
         setFormData({ title: "", description: "", date: "", category: "UNIVERSITY" });
         fetchAchievements();
       }
-    } catch (error) {
+    } catch {
       toast.error("Failed to record achievement");
     }
   };
@@ -75,7 +75,7 @@ export default function AdminAchievementManagement() {
         toast.success("Record deleted");
         fetchAchievements();
       }
-    } catch (error) {
+    } catch {
       toast.error("Delete failed");
     }
   };

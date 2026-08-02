@@ -1,13 +1,12 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { 
-  ArrowLeft, 
-  Bell, 
-  PlusCircle, 
-  Trash2, 
-  Calendar, 
-  Lock, 
+import {
+  ArrowLeft,
+  PlusCircle,
+  Trash2,
+  Calendar,
+  Lock,
   Unlock,
   Loader2,
   X 
@@ -44,7 +43,7 @@ export default function AdminNoticeManagement() {
       const res = await fetch("/api/admin/notices");
       const data = await res.json();
       if (res.ok) setNotices(data);
-    } catch (error) {
+    } catch {
       toast.error("Failed to load notices");
     } finally {
       setLoading(false);
@@ -59,27 +58,33 @@ export default function AdminNoticeManagement() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(formData),
       });
-      if (res.ok) {
-        toast.success("Notice published");
-        setShowModal(false);
-        setFormData({ title: "", body: "", category: "GENERAL", pinned: false });
-        fetchNotices();
+      const data = await res.json();
+      if (!res.ok) {
+        toast.error(data.error || "Failed to create notice");
+        return;
       }
-    } catch (error) {
-      toast.error("Failed to create notice");
+      toast.success("Notice published");
+      setShowModal(false);
+      setFormData({ title: "", body: "", category: "GENERAL", pinned: false });
+      fetchNotices();
+    } catch {
+      toast.error("Network error while publishing notice");
     }
   };
 
   const handleDelete = async (id: string) => {
-    if (!confirm("Are you sure?")) return;
+    if (!confirm("Delete this notice?")) return;
     try {
       const res = await fetch(`/api/admin/notices?id=${id}`, { method: "DELETE" });
-      if (res.ok) {
-        toast.success("Notice deleted");
-        fetchNotices();
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        toast.error(data.error || "Delete failed");
+        return;
       }
-    } catch (error) {
-      toast.error("Delete failed");
+      toast.success("Notice deleted");
+      fetchNotices();
+    } catch {
+      toast.error("Network error while deleting notice");
     }
   };
 

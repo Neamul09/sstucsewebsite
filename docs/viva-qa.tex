@@ -1,0 +1,1753 @@
+% =====================================================================
+% SSTU CSE Department Website — Viva Q&A and Module Reference
+% Companion document to project-book.tex.
+% Compile with: pdflatex viva-qa.tex (run twice for cross-refs).
+% =====================================================================
+
+\documentclass[11pt,a4paper,oneside]{report}
+
+% ---------- Packages ----------
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[a4paper,margin=2.2cm]{geometry}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{listings}
+\usepackage{caption}
+\usepackage{float}
+\usepackage{multicol}
+\usepackage{tcolorbox}
+\tcbuselibrary{skins, breakable}
+
+% ---------- Colors ----------
+\definecolor{sstTeal}{HTML}{14B8A6}
+\definecolor{sstBlue}{HTML}{3B82F6}
+\definecolor{sstGold}{HTML}{FBBF24}
+\definecolor{sstInk}{HTML}{0F172A}
+\definecolor{sstMuted}{HTML}{64748B}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=sstTeal,
+  urlcolor=sstBlue,
+  citecolor=sstTeal,
+  pdftitle={SSTU CSE Department Website — Viva Q\&A},
+  pdfauthor={Department of CSE, SSTU}
+}
+
+% ---------- Section styles ----------
+\titleformat{\chapter}[hang]
+  {\normalfont\LARGE\bfseries\color{sstInk}}
+  {\thechapter.}{0.5em}{}
+\titleformat{\section}
+  {\normalfont\large\bfseries\color{sstTeal}}
+  {\thesection.}{0.4em}{}
+
+% ---------- Headers ----------
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{sstMuted}SSTU CSE — Viva Q\&A}
+\fancyhead[R]{\small\color{sstMuted}\nouppercase{\leftmark}}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% ---------- Boxes ----------
+\newtcolorbox{qbox}[1][]{
+  colback=sstTeal!5,
+  colframe=sstTeal,
+  fonttitle=\bfseries,
+  title={#1},
+  rounded corners,
+  boxrule=0.5pt
+}
+
+\newtcolorbox{abox}[1][]{
+  colback=sstBlue!5,
+  colframe=sstBlue,
+  fonttitle=\bfseries,
+  title={#1},
+  rounded corners,
+  boxrule=0.5pt,
+  breakable
+}
+
+\newtcolorbox{tipbox}[1][]{
+  colback=sstGold!10,
+  colframe=sstGold,
+  fonttitle=\bfseries,
+  title={#1},
+  rounded corners,
+  boxrule=0.5pt
+}
+
+% ---------- Code listings ----------
+\definecolor{codeBg}{HTML}{0F172A}
+\definecolor{codeFg}{HTML}{E2E8F0}
+\definecolor{codeKey}{HTML}{5EEAD4}
+\lstdefinestyle{ts}{
+  backgroundcolor=\color{codeBg},
+  basicstyle=\ttfamily\footnotesize\color{codeFg},
+  keywordstyle=\color{codeKey}\bfseries,
+  commentstyle=\color{sstMuted}\itshape,
+  stringstyle=\color{sstGold},
+  showstringspaces=false,
+  breaklines=true,
+  frame=single,
+  rulecolor=\color{sstMuted},
+  framerule=0.4pt,
+  language=TypeScript,
+  tabsize=2,
+  captionpos=b
+}
+
+\lstdefinestyle{plain}{
+  basicstyle=\ttfamily\small,
+  breaklines=true,
+  frame=single,
+  framerule=0.2pt,
+  rulecolor=\color{sstMuted}
+}
+
+% ---------- Title ----------
+\title{\bfseries\color{sstInk}
+  {\Huge SSTU CSE Department Website}\\[0.4em]
+  {\Large Viva Preparation: Module Reference \& Q\&A}}
+\author{Department of Computer Science \& Engineering\\
+        Sunamganj Science and Technology University}
+\date{\today}
+
+\begin{document}
+
+% ---------- Cover ----------
+\begin{titlepage}
+\centering
+\vspace*{3cm}
+{\color{sstTeal}\rule{4cm}{2pt}}\\[0.5em]
+{\Huge\bfseries\color{sstInk} Viva Preparation}\\[0.3em]
+{\Large\color{sstMuted} Module-by-module reference and 100 viva questions}\\
+{\large\color{sstMuted} with model answers}\\[2.5cm]
+
+\begin{tcolorbox}[colback=white, colframe=sstTeal, width=13cm, arc=4pt]
+\centering
+\textbf{Project:}\ SSTU CSE Department Website\\
+\textbf{Purpose:}\ Comprehensive viva preparation covering every source file,
+every database model, every API route, every design decision, and the most
+common questions a viva panel will ask.\\[0.8em]
+\textbf{Document type:}\ Companion to \texttt{project-book.tex}\\
+\textbf{Recommended use:}\ Read this end-to-end before the viva.
+\end{tcolorbox}
+\vfill
+{\color{sstTeal}\rule{4cm}{2pt}}\\
+{\small\color{sstMuted} \today}
+\end{titlepage}
+
+% ---------- TOC ----------
+\pagenumbering{roman}
+\tableofcontents
+\listoftables
+\newpage
+\pagenumbering{arabic}
+\setcounter{page}{1}
+
+% =====================================================================
+\chapter{Project Overview}
+% =====================================================================
+
+\section{One-paragraph pitch}
+The SSTU CSE Department Website is a Next.js 14 full-stack web application
+that consolidates the Department of Computer Science \& Engineering's
+notices, events, news, programs, faculty, alumni, research, gallery, and
+materials into a single, role-aware, theme-aware portal backed by PostgreSQL
+(Neon) via Prisma, authenticated with NextAuth (JWT). It exposes a public
+information surface, a personal dashboard for authenticated users, and a
+master \texttt{/admin} console for the administration.
+
+\section{How to read this document}
+\begin{itemize}[leftmargin=2em]
+  \item \textbf{Chapter 2} --- Full inventory of every source file, what it
+        does, and which entities it touches. Skim this before the viva so you
+        can answer ``where in the code is X?''.
+  \item \textbf{Chapter 3} --- Every Prisma model and its key relations.
+  \item \textbf{Chapter 4} --- Every API route, its method, and its purpose.
+  \item \textbf{Chapter 5} --- 100 viva questions grouped by topic with model
+        answers. Memorise the bolded terms.
+  \item \textbf{Chapter 6} --- Quick ``if they ask \textit{X}, say \textit{Y}''
+        cheat sheet for the most common traps.
+\end{itemize}
+
+\begin{tipbox}[Viva mindset]
+The panel will ask ``why?'' more than ``what?''. For every feature, know:
+\emph{what} it is, \emph{why} it was built that way, and \emph{what the
+alternative was}.
+\end{tipbox}
+
+% =====================================================================
+\chapter{Module-by-Module File Reference}
+% =====================================================================
+
+\section{Root and configuration}
+
+\begin{longtable}{p{4.6cm} p{10cm}}
+\toprule
+\textbf{File} & \textbf{Purpose} \\
+\midrule
+\endhead
+\texttt{package.json} & Manifest. Lists scripts (\texttt{dev},
+\texttt{build}, \texttt{start}, \texttt{seed}, \texttt{checkup},
+\texttt{lint}, \texttt{typecheck}, \texttt{validate}) and all runtime +
+dev dependencies. \\
+\texttt{next.config.ts} & Next.js configuration. Standard boilerplate. \\
+\texttt{tsconfig.json} & TypeScript config. \texttt{strict} mode,
+\texttt{paths}: \texttt{@/*} $\to$ \texttt{src/*}. \\
+\texttt{postcss.config.mjs} & Tailwind v4 PostCSS pipeline. \\
+\texttt{prisma.config.ts} & Prisma client generator config (output to
+\texttt{src/generated/prisma}). \\
+\texttt{eslint.config.mjs} & Flat ESLint config; ignores \texttt{scripts/**}. \\
+\texttt{next-env.d.ts} & Next.js ambient types (auto-managed). \\
+\texttt{README.md} & Public-facing readme with features and impact. \\
+\texttt{TESTING.md} & Manual test plan for the entire app. \\
+\texttt{.env.example} & Template for environment variables. \\
+\bottomrule
+\caption{Top-level configuration files.}
+\label{tab:root}
+\end{longtable}
+
+\section{Prisma layer}
+
+\begin{longtable}{p{4.6cm} p{10cm}}
+\toprule
+\textbf{File} & \textbf{Purpose} \\
+\midrule
+\endhead
+\texttt{prisma/schema.prisma} & Single source of truth for all database
+models, enums, indexes, and relations. \\
+\texttt{prisma/seed.ts} & Idempotent seed script. Inserts 4 teachers, 25
+students (5 of which are CRs), 5 news, 2 achievements, 6 research areas,
+2 programs, 1 admin, 1 system settings row. Safe to re-run. \\
+\bottomrule
+\end{longtable}
+
+\section{Library layer (\texttt{src/lib})}
+
+\begin{longtable}{p{4.6cm} p{10cm}}
+\toprule
+\textbf{File} & \textbf{Purpose} \\
+\midrule
+\endhead
+\texttt{src/lib/prisma.ts} & Returns a cached \texttt{PrismaClient}. In
+production the \texttt{PrismaNeon} adapter is used; in dev a global
+\texttt{globalThis.prisma} cache prevents hot-reload connection exhaustion. \\
+\texttt{src/lib/auth.ts} & NextAuth configuration (Credentials provider,
+JWT strategy). Exports \texttt{authOptions} and \texttt{requireAdmin()} (a
+server-side helper that throws or redirects if the session role is not
+\texttt{ADMIN}). \\
+\texttt{src/lib/validators.ts} & All zod schemas used by API routes and
+forms: \texttt{RegisterSchema}, \texttt{LoginSchema},
+\texttt{NoticeSchema}, \texttt{EventSchema}, \texttt{FacultySchema},
+\texttt{AlumniSchema}, \texttt{AchievementSchema}, \texttt{ContactSchema},
+\texttt{RoleUpdateSchema}, \texttt{SettingsSchema}, \texttt{ProgramSchema},
+\texttt{ResearchAreaSchema}, \texttt{NewsSchema}, \texttt{TeacherProfileSchema},
+\texttt{CourseSchema}, \texttt{ResearchSchema}, \texttt{GallerySchema}. \\
+\texttt{src/lib/utils.ts} & Cross-cutting utilities: \texttt{formatDate},
+\texttt{getOrdinal}, \texttt{cn} (class merger), \texttt{slugify}, and
+string helpers. \\
+\bottomrule
+\end{longtable}
+
+\section{Components (\texttt{src/components})}
+
+\begin{longtable}{p{4.6cm} p{10cm}}
+\toprule
+\textbf{File} & \textbf{Purpose} \\
+\midrule
+\endhead
+\texttt{src/components/Navbar.tsx} & Top navigation. Glass-effect bar, mobile
+drawer, dropdown menus, theme toggle, user avatar / login link. \\
+\texttt{src/components/Footer.tsx} & 4-column footer: brand, quick links,
+contact, social. DB-driven via \texttt{SystemSettings}. \\
+\texttt{src/components/GalleryCarousel.tsx} & Auto-rotating gallery carousel
+with manual prev/next controls. \\
+\texttt{src/components/ThemeProvider.tsx} & React context for theme state;
+persists to \texttt{localStorage}; subscribes to OS preference on first load. \\
+\texttt{src/components/ThemeScript.tsx} & Inline \texttt{<script>} injected
+in \texttt{<head>} to set \texttt{html.dark} before first paint, preventing
+flash of unstyled content. \\
+\bottomrule
+\end{longtable}
+
+\section{Root app shell}
+
+\begin{longtable}{p{4.6cm} p{10cm}}
+\toprule
+\textbf{File} & \textbf{Purpose} \\
+\midrule
+\endhead
+\texttt{src/app/layout.tsx} & Root layout. Wraps every route with
+\texttt{ThemeProvider}, mounts \texttt{ThemeScript}, \texttt{Navbar},
+\texttt{Footer}, and \texttt{react-hot-toast} \texttt{Toaster}. \\
+\texttt{src/app/globals.css} & Tailwind v4 \texttt{@theme} tokens,
+\texttt{:root} and \texttt{.dark} colour palette, custom utilities
+(\texttt{.glass-card}, \texttt{.text-gradient}, \texttt{.glow-teal},
+\texttt{.btn-sst}), and the \texttt{--color-white} override that fixes
+light-mode contrast. \\
+\texttt{src/app/page.tsx} & Home page (server component). Loads news, events,
+notices, programs, research, gallery in parallel via \texttt{Promise.all}. \\
+\bottomrule
+\end{longtable}
+
+\section{Public route group \texttt{(public)}}
+
+\begin{longtable}{p{4.6cm} p{10cm}}
+\toprule
+\textbf{File} & \textbf{Purpose} \\
+\midrule
+\endhead
+\texttt{.../(public)/about/page.tsx} & Vision, mission, history, chairman's
+message (all DB-driven via \texttt{SystemSettings}). \\
+\texttt{.../(public)/academics/page.tsx} & Curriculum and program-overview
+overview. \\
+\texttt{.../(public)/achievements/page.tsx} & Awards, hackathons, ICPC,
+research wins. \\
+\texttt{.../(public)/alumni/page.tsx} & Alumni directory. \\
+\texttt{.../(public)/alumni/[id]/page.tsx} & Per-alumnus story page. \\
+\texttt{.../(public)/contact/page.tsx} & Contact form posting to
+\texttt{/api/contact}. \\
+\texttt{.../(public)/events/page.tsx} & Event cards. \\
+\texttt{.../(public)/faculty/page.tsx} & Faculty grid. \\
+\texttt{.../(public)/materials/page.tsx} & Semester-grouped materials
+(login-gated). \\
+\texttt{.../(public)/news/page.tsx} & News feed (pinned first). \\
+\texttt{.../(public)/news/[slug]/page.tsx} & Single news article. \\
+\texttt{.../(public)/notices/page.tsx} & Notice board. \\
+\texttt{.../(public)/programs/page.tsx} & UG (155 credits) + PG (36 credits)
+program cards. \\
+\texttt{.../(public)/research/page.tsx} & Featured publications. \\
+\texttt{.../(public)/research/areas/page.tsx} & Six coloured research areas. \\
+\texttt{.../(public)/student/page.tsx} & Student-life page. \\
+\bottomrule
+\end{longtable}
+
+\section{Auth route group \texttt{(auth)}}
+
+\begin{longtable}{p{4.6cm} p{10cm}}
+\toprule
+\textbf{File} & \textbf{Purpose} \\
+\midrule
+\endhead
+\texttt{.../(auth)/login/page.tsx} & Credentials login form. \\
+\texttt{.../(auth)/register/page.tsx} & Registration form. \\
+\texttt{.../(auth)/layout.tsx} & Minimal layout (no navbar) for auth pages. \\
+\bottomrule
+\end{longtable}
+
+\section{Admin route group \texttt{(admin)}}
+
+\begin{longtable}{p{4.6cm} p{10cm}}
+\toprule
+\textbf{File} & \textbf{Purpose} \\
+\midrule
+\endhead
+\texttt{.../(admin)/page.tsx} & Admin dashboard: 12 stat cards, content-health
+badges, recent activity, user-role manager, quick-add shortcuts. \\
+\texttt{.../(admin)/UserRoleManager.tsx} & Client component with optimistic
+role updates; posts to \texttt{/api/admin/users}. \\
+\texttt{.../(admin)/\_components/DashboardStat.tsx} & Animated stat card. \\
+\texttt{.../(admin)/\_components/HealthBadge.tsx} & Content-health pill. \\
+\texttt{.../(admin)/\_components/QuickAdd.tsx} & Shortcut to a CRUD page. \\
+\texttt{.../(admin)/\_components/RecentItem.tsx} & Recent-activity row. \\
+\texttt{.../(admin)/academics/page.tsx} & Courses CRUD. \\
+\texttt{.../(admin)/achievements/page.tsx} & Achievements CRUD. \\
+\texttt{.../(admin)/alumni/page.tsx} & Alumni CRUD. \\
+\texttt{.../(admin)/events/page.tsx} & Events CRUD. \\
+\texttt{.../(admin)/faculty/page.tsx} & Faculty CRUD. \\
+\texttt{.../(admin)/gallery/page.tsx} & Gallery CRUD. \\
+\texttt{.../(admin)/news/page.tsx} & News CRUD with rich editor. \\
+\texttt{.../(admin)/notices/page.tsx} & Notices CRUD. \\
+\texttt{.../(admin)/programs/page.tsx} & Programs CRUD (UG + PG). \\
+\texttt{.../(admin)/research/page.tsx} & Research CRUD. \\
+\texttt{.../(admin)/research-areas/page.tsx} & Research areas CRUD. \\
+\texttt{.../(admin)/settings/page.tsx} & System settings editor. \\
+\texttt{.../(admin)/students/page.tsx} & Students roster + management. \\
+\texttt{.../(admin)/users/page.tsx} & User accounts (admin-only). \\
+\bottomrule
+\end{longtable}
+
+\section{Personal dashboard}
+
+\begin{longtable}{p{4.6cm} p{10cm}}
+\toprule
+\textbf{File} & \textbf{Purpose} \\
+\midrule
+\endhead
+\texttt{src/app/dashboard/page.tsx} & Server component. Role-aware content.
+Students see batch + pinned notices; faculty see upcoming events; admins see
+shortcuts to \texttt{/admin}. \\
+\bottomrule
+\end{longtable}
+
+\section{API routes}
+
+\begin{longtable}{p{4.6cm} p{10cm}}
+\toprule
+\textbf{Route} & \textbf{Purpose} \\
+\midrule
+\endhead
+\texttt{/api/auth/[...nextauth]} & NextAuth handler (login, session,
+callback, csrf). \\
+\texttt{/api/register} & Public POST; creates a STUDENT-role user with
+bcrypt-hashed password. \\
+\texttt{/api/contact} & Public POST; logs (and could email) contact messages.
+\\
+\texttt{/api/assignments} & Faculty/CR write; student read. \\
+\texttt{/api/news} & Public GET; admin POST/PATCH/DELETE. \\
+\texttt{/api/research} & Public GET; admin write. \\
+\texttt{/api/research-areas} & Public GET; admin write. \\
+\texttt{/api/programs} & Public GET; admin write. \\
+\texttt{/api/alumni} & Public GET; admin write. \\
+\texttt{/api/gallery} & Public GET; admin write. \\
+\texttt{/api/admin/notices} & Admin write. \\
+\texttt{/api/admin/events} & Admin write. \\
+\texttt{/api/admin/news} & Admin write. \\
+\texttt{/api/admin/faculty} & Admin write. \\
+\texttt{/api/admin/alumni} & Admin write. \\
+\texttt{/api/admin/courses} & Admin write. \\
+\texttt{/api/admin/achievements} & Admin write. \\
+\texttt{/api/admin/gallery} & Admin write. \\
+\texttt{/api/admin/research} & Admin write. \\
+\texttt{/api/admin/research-areas} & Admin write. \\
+\texttt{/api/admin/programs} & Admin write. \\
+\texttt{/api/admin/users} & Admin only. POST \texttt{role} updates. \\
+\texttt{/api/admin/settings} & Admin only. PATCH \texttt{SystemSettings}. \\
+\bottomrule
+\end{longtable}
+
+\section{Scripts}
+
+\begin{longtable}{p{4.6cm} p{10cm}}
+\toprule
+\textbf{File} & \textbf{Purpose} \\
+\midrule
+\endhead
+\texttt{scripts/db-smoke.cjs} & Standalone CommonJS script. Connects to the
+database via \texttt{pg} and prints row counts of every entity. Used as a
+post-deploy health check. Excluded from ESLint. \\
+\bottomrule
+\end{longtable}
+
+\section{Public assets}
+
+\begin{longtable}{p{4.6cm} p{10cm}}
+\toprule
+\textbf{File} & \textbf{Purpose} \\
+\midrule
+\endhead
+\texttt{public/hod.png} & Head-of-department photo (used on
+\texttt{/about}). \\
+\bottomrule
+\end{longtable}
+
+% =====================================================================
+\chapter{Database Schema}
+% =====================================================================
+
+The schema is the single source of truth for the data layer. All models
+live in \texttt{prisma/schema.prisma}. Below is a tour of every model and
+its key relations.
+
+\section{Identity cluster}
+
+\subsection{User}
+The central table. One row per human who can sign in. Fields include
+\texttt{id} (cuid), \texttt{email} (unique), \texttt{passwordHash},
+\texttt{name}, \texttt{role} (enum: \texttt{STUDENT, TEACHER, CR, ADMIN}),
+\texttt{image}, \texttt{emailVerified}, \texttt{createdAt}, \texttt{updatedAt}.
+Relations: \texttt{studentProfile}, \texttt{teacherProfile}, plus reverse
+relations to notices, events, news, research, assignments, submissions.
+
+\subsection{StudentProfile}
+1--1 with \texttt{User} where \texttt{role = STUDENT}. Fields:
+\texttt{studentId} (registration number), \texttt{batch}, \texttt{section},
+\texttt{currentSemester}, \texttt{bio}, \texttt{imageUrl}. Used by
+\texttt{/admin/students}, \texttt{/dashboard}.
+
+\subsection{TeacherProfile}
+1--1 with \texttt{User} where \texttt{role = TEACHER}. Fields:
+\texttt{designation}, \texttt{officeHours}, \texttt{researchInterests},
+\texttt{publications}, \texttt{imageUrl}. Powers \texttt{/faculty}.
+
+\section{Academic cluster}
+
+\subsection{Course}
+A unit of curriculum. Fields: \texttt{code} (unique), \texttt{name},
+\texttt{credits}, \texttt{semester}, \texttt{syllabusUrl}, \texttt{description}.
+Relations: \texttt{materials[]} (Material), \texttt{assignments[]}.
+
+\subsection{Material}
+Lecture notes, slides, or resources attached to a Course. Fields: \texttt{title},
+\texttt{description}, \texttt{url}, \texttt{type} (enum:
+\texttt{SLIDES, NOTES, REFERENCE, LINK, OTHER}), \texttt{uploaderId}.
+
+\subsection{Assignment}
+A graded task attached to a Course. Fields: \texttt{title},
+\texttt{description}, \texttt{dueDate}, \texttt{courseId}, \texttt{createdById}.
+
+\subsection{Submission}
+A student's submission to an Assignment. Fields: \texttt{assignmentId},
+\texttt{studentId}, \texttt{fileUrl}, \texttt{notes}, \texttt{submittedAt},
+\texttt{grade}, \texttt{feedback}.
+
+\section{Communication cluster}
+
+\subsection{Notice}
+A pinned or unpinned departmental notice. Fields: \texttt{title},
+\texttt{body}, \texttt{category} (enum: \texttt{EXAM, ADMISSION, EVENT, GENERAL}),
+\texttt{pinned}, \texttt{authorId}, \texttt{createdAt}.
+
+\subsection{Event}
+A scheduled event. Fields: \texttt{title}, \texttt{description}, \texttt{date},
+\texttt{time}, \texttt{location}, \texttt{imageUrl}, \texttt{category} (enum:
+\texttt{WORKSHOP, SEMINAR, HACKATHON, GENERAL}).
+
+\subsection{News}
+A news article with rich body. Fields: \texttt{title}, \texttt{slug}
+(unique), \texttt{summary}, \texttt{body}, \texttt{category} (enum:
+\texttt{GENERAL, ACHIEVEMENT, RESEARCH, ACADEMIC, EVENT, PARTNERSHIP}),
+\texttt{imageUrl}, \texttt{pinned}, \texttt{authorId}, \texttt{publishedAt}.
+
+\section{Showcase cluster}
+
+\subsection{Achievement}
+A departmental accomplishment. Fields: \texttt{title}, \texttt{description},
+\texttt{date}, \texttt{category}, \texttt{imageUrl}.
+
+\subsection{Alumni}
+A graduated student. Fields: \texttt{name}, \texttt{batch}, \texttt{designation},
+\texttt{company}, \texttt{story}, \texttt{photo}.
+
+\subsection{Research}
+A publication or active research project. Fields: \texttt{title},
+\texttt{description}, \texttt{category}, \texttt{imageUrl}, \texttt{supervisor},
+\texttt{researchers}, \texttt{link}, \texttt{featured}.
+
+\subsection{ResearchArea}
+A thematic area grouping research. Fields: \texttt{name}, \texttt{slug}
+(unique), \texttt{shortDesc}, \texttt{icon}, \texttt{accentColor},
+\texttt{position}, \texttt{published}. Powers \texttt{/research/areas}.
+
+\subsection{Gallery}
+A photo on the homepage carousel. Fields: \texttt{imageUrl}, \texttt{title},
+\texttt{description}, \texttt{position}.
+
+\subsection{Program}
+A degree program (UG or PG). Fields: \texttt{level} (enum: \texttt{Undergraduate,
+Postgraduate}), \texttt{name}, \texttt{shortName}, \texttt{duration},
+\texttt{credits}, \texttt{description}, \texttt{highlights}, \texttt{imageUrl},
+\texttt{position}, \texttt{published}.
+
+\section{System cluster}
+
+\subsection{SystemSettings}
+A single-row table with department-wide config. Fields include
+\texttt{departmentName}, \texttt{supportEmail}, \texttt{headName},
+\texttt{headDesignation}, \texttt{headMessage}, \texttt{headImageUrl},
+\texttt{aboutIntro}, \texttt{visionText}, \texttt{missionText},
+\texttt{historyText}, \texttt{phone}, \texttt{address}, \texttt{facebookUrl},
+\texttt{linkedinUrl}, \texttt{youtubeUrl}, \texttt{maintenanceMode}.
+
+\section{Enums summary}
+
+\begin{table}[H]
+\centering
+\begin{tabularx}{\textwidth}{lX}
+\toprule
+\textbf{Enum} & \textbf{Values} \\
+\midrule
+\texttt{Role} & \texttt{STUDENT, TEACHER, CR, ADMIN} \\
+\texttt{MaterialType} & \texttt{SLIDES, NOTES, REFERENCE, LINK, OTHER} \\
+\texttt{NoticeCategory} & \texttt{EXAM, ADMISSION, EVENT, GENERAL} \\
+\texttt{EventCategory} & \texttt{WORKSHOP, SEMINAR, HACKATHON, GENERAL} \\
+\texttt{NewsCategory} & \texttt{GENERAL, ACHIEVEMENT, RESEARCH, ACADEMIC,
+                         EVENT, PARTNERSHIP} \\
+\texttt{ProgramLevel} & \texttt{Undergraduate, Postgraduate} \\
+\bottomrule
+\end{tabularx}
+\caption{Prisma enums.}
+\label{tab:enums}
+\end{table}
+
+% =====================================================================
+\chapter{API Reference}
+% =====================================================================
+
+\section{Public endpoints}
+
+\begin{longtable}{p{4.6cm} p{2cm} p{8cm}}
+\toprule
+\textbf{Route} & \textbf{Method} & \textbf{Behaviour} \\
+\midrule
+\endhead
+\texttt{/api/register} & \texttt{POST} & Creates a user with role
+\texttt{STUDENT}. Validates with \texttt{RegisterSchema}, hashes the password
+with bcrypt (10 rounds), rejects duplicate emails with HTTP 409. \\
+\texttt{/api/contact} & \texttt{POST} & Validates with \texttt{ContactSchema},
+logs the message server-side. Returns HTTP 200. \\
+\texttt{/api/news} & \texttt{GET} & Returns published news items sorted by
+\texttt{publishedAt desc}. \\
+\texttt{/api/research} & \texttt{GET} & Returns research items. \\
+\texttt{/api/research-areas} & \texttt{GET} & Returns published research
+areas. \\
+\texttt{/api/programs} & \texttt{GET} & Returns published programs ordered
+by \texttt{position}. \\
+\texttt{/api/alumni} & \texttt{GET} & Returns all alumni. \\
+\texttt{/api/gallery} & \texttt{GET} & Returns gallery items by position. \\
+\bottomrule
+\end{longtable}
+
+\section{Admin endpoints}
+
+All admin endpoints require an authenticated session with role
+\texttt{ADMIN}; otherwise they return \texttt{401} or \texttt{403}.
+
+\begin{longtable}{p{4.6cm} p{2cm} p{8cm}}
+\toprule
+\textbf{Route} & \textbf{Method} & \textbf{Behaviour} \\
+\midrule
+\endhead
+\texttt{/api/admin/notices} & \texttt{GET, POST} & List / create notices. \\
+\texttt{/api/admin/notices/[id]} & \texttt{PATCH, DELETE} & Update / delete a
+notice. \\
+\texttt{/api/admin/events} & \texttt{GET, POST} & List / create events. \\
+\texttt{/api/admin/events/[id]} & \texttt{PATCH, DELETE} & Update / delete an
+event. \\
+\texttt{/api/admin/news} & \texttt{GET, POST} & List / create news articles. \\
+\texttt{/api/admin/news/[id]} & \texttt{PATCH, DELETE} & Update / delete a
+news article. \\
+\texttt{/api/admin/faculty} & \texttt{GET, POST} & List / create faculty. \\
+\texttt{/api/admin/faculty/[id]} & \texttt{PATCH, DELETE} & Update / delete a
+faculty member. \\
+\texttt{/api/admin/alumni} & \texttt{GET, POST} & List / create alumni. \\
+\texttt{/api/admin/alumni/[id]} & \texttt{PATCH, DELETE} & Update / delete an
+alumnus. \\
+\texttt{/api/admin/courses} & \texttt{GET, POST} & List / create courses. \\
+\texttt{/api/admin/courses/[id]} & \texttt{PATCH, DELETE} & Update / delete a
+course. \\
+\texttt{/api/admin/achievements} & \texttt{GET, POST} & List / create. \\
+\texttt{/api/admin/achievements/[id]} & \texttt{PATCH, DELETE} & Update /
+delete. \\
+\texttt{/api/admin/gallery} & \texttt{GET, POST} & List / create gallery
+items. \\
+\texttt{/api/admin/gallery/[id]} & \texttt{PATCH, DELETE} & Update / delete. \\
+\texttt{/api/admin/research} & \texttt{GET, POST} & List / create. \\
+\texttt{/api/admin/research/[id]} & \texttt{PATCH, DELETE} & Update / delete. \\
+\texttt{/api/admin/research-areas} & \texttt{GET, POST} & List / create. \\
+\texttt{/api/admin/research-areas/[id]} & \texttt{PATCH, DELETE} & Update /
+delete. \\
+\texttt{/api/admin/programs} & \texttt{GET, POST} & List / create programs. \\
+\texttt{/api/admin/programs/[id]} & \texttt{PATCH, DELETE} & Update / delete. \\
+\texttt{/api/admin/users} & \texttt{GET} & List users. \\
+\texttt{/api/admin/users} & \texttt{POST} & Update a user's role
+(\texttt{RoleUpdateSchema}). \\
+\texttt{/api/admin/settings} & \texttt{GET} & Read the single settings row. \\
+\texttt{/api/admin/settings} & \texttt{PATCH} & Update settings
+(\texttt{SettingsSchema}). \\
+\bottomrule
+\end{longtable}
+
+\section{NextAuth handler}
+
+\texttt{/api/auth/[...nextauth]} handles all NextAuth routes:
+
+\begin{itemize}[leftmargin=2em]
+  \item \texttt{GET /api/auth/csrf} --- CSRF token.
+  \item \texttt{POST /api/auth/callback/credentials} --- Sign-in.
+  \item \texttt{GET /api/auth/session} --- Current session (used by
+        \texttt{useSession} on the client).
+  \item \texttt{GET /api/auth/signin}, \texttt{signout} --- Pages.
+  \item \texttt{GET /api/auth/providers} --- Available providers.
+\end{itemize}
+
+% =====================================================================
+\chapter{Viva Questions and Answers}
+% =====================================================================
+
+The questions below are grouped by topic. Each question has a concise model
+answer; in the actual viva, expand using the deeper context available in
+chapters 2--4 and in \texttt{project-book.tex}.
+
+\section{Next.js fundamentals}
+
+\begin{qbox}[Q1. What is Next.js?]
+\textbf{Answer:} A React framework by Vercel that adds server-side rendering,
+file-based routing, automatic code-splitting, image optimisation, and API
+routes. It is the de-facto standard for production React applications because
+it removes the boilerplate of setting up Webpack, SSR, and routing from
+scratch.
+\end{qbox}
+
+\begin{qbox}[Q2. What is the App Router? How does it differ from the Pages
+Router?]
+\textbf{Answer:} The App Router, introduced in Next.js 13 and the default in
+Next 14, uses \texttt{app/} directory and React Server Components. The Pages
+Router, in \texttt{pages/}, treats every file as a client-rendered route.
+The App Router's advantages: server components reduce shipped JavaScript,
+nested layouts, streaming with \texttt{<Suspense>}, and a unified data
+fetching API. The Pages Router is in maintenance mode.
+\end{qbox}
+
+\begin{qbox}[Q3. What are React Server Components (RSC)?]
+\textbf{Answer:} Components that render only on the server and ship zero
+JavaScript to the client. They can \texttt{await} data directly (e.g.\ Prisma
+queries) without using \texttt{useEffect}. The trade-off: no interactivity,
+no hooks like \texttt{useState}. Components opt in to client mode with
+\texttt{"use client"} at the top of the file.
+\end{qbox}
+
+\begin{qbox}[Q4. Why use the \texttt{(public)}, \texttt{(auth)},
+\texttt{(admin)} route groups?]
+\textbf{Answer:} Route groups --- directories wrapped in parentheses ---
+organise files without affecting the URL. They let us share a layout across
+multiple routes: \texttt{(public)} uses the full navbar+footer layout,
+\texttt{(auth)} uses a minimal layout, \texttt{(admin)} uses a sidebar layout.
+\end{qbox}
+
+\begin{qbox}[Q5. How does Next.js handle data fetching in the App Router?]
+\textbf{Answer:} Server components can \texttt{await} any data source
+directly. For requests with cookies or headers, you \texttt{await} Next.js's
+\texttt{cookies()} / \texttt{headers()} helpers. For client components you use
+\texttt{useEffect}, SWR, or React Query. We use the first pattern
+extensively.
+\end{qbox}
+
+\begin{qbox}[Q6. What is the difference between SSR, SSG, ISR, and CSR?]
+\textbf{Answer:} \textbf{SSR} (Server-Side Rendering): render on every
+request. \textbf{SSG} (Static Site Generation): render at build time.
+\textbf{ISR} (Incremental Static Regeneration): SSG that re-renders in the
+background after a stale period. \textbf{CSR} (Client-Side Rendering): render
+in the browser. Our public pages are SSG, the admin dashboard is
+client-augmented SSR.
+\end{qbox}
+
+\begin{qbox}[Q7. What does \texttt{"use client"} actually do?]
+\textbf{Answer:} It marks a component as a client component, which means
+React will hydrate it on the browser. The directive is file-scoped; it
+applies to all components defined in that file. A common pattern is to keep
+the page itself as a server component and only mark small interactive
+islands (\texttt{"use client"}).
+\end{qbox}
+
+\begin{qbox}[Q8. What are \texttt{loading.tsx}, \texttt{error.tsx},
+\texttt{not-found.tsx}?]
+\textbf{Answer:} Special App Router files. \texttt{loading.tsx} wraps the
+route in a \texttt{<Suspense>} boundary and shows while data loads.
+\texttt{error.tsx} catches render errors and shows an error UI with a
+\texttt{reset} button. \texttt{not-found.tsx} is rendered when a route
+returns \texttt{notFound()}.
+\end{qbox}
+
+\begin{qbox}[Q9. How are images optimised?]
+\textbf{Answer:} Using the built-in \texttt{next/image} component, which
+auto-converts to AVIF/WebP, generates responsive \texttt{srcset}, and
+lazy-loads off-screen images. We use it on every photo (faculty, alumni,
+gallery, news).
+\end{qbox}
+
+\begin{qbox}[Q10. How would you deploy this application?]
+\textbf{Answer:} Vercel is the zero-config option: import the repo, set
+\texttt{DATABASE\_URL} (Neon pooler), \texttt{AUTH\_SECRET},
+\texttt{NEXTAUTH\_URL}, run \texttt{next build}. For self-hosting, the build
+output is a standard Node server; \texttt{npm start} runs it behind any
+reverse proxy.
+\end{qbox}
+
+\section{TypeScript and code quality}
+
+\begin{qbox}[Q11. Why TypeScript?]
+\textbf{Answer:} Static type checking catches an entire class of runtime
+errors at compile time. It also documents intent through types, and enables
+safer refactoring. The runtime overhead is zero because types are erased.
+\end{qbox}
+
+\begin{qbox}[Q12. What does \texttt{strict} mode enable?]
+\textbf{Answer:} \texttt{noImplicitAny}, \texttt{strictNullChecks},
+\texttt{strictFunctionTypes}, \texttt{strictBindCallApply},
+\texttt{strictPropertyInitialization}, \texttt{noImplicitThis},
+\texttt{useUnknownInCatchVariables}, \texttt{alwaysStrict}. Together they
+prevent common silent bugs like \texttt{undefined.foo}.
+\end{qbox}
+
+\begin{qbox}[Q13. What is a discriminated union?]
+\textbf{Answer:} A union of object types where each object has a common
+\emph{tag} field with a literal type. Allows the compiler to narrow the
+union inside a switch. We use them in API responses to model
+\texttt{\{ ok: true; data: T \} | \{ ok: false; error: string \}}.
+\end{qbox}
+
+\begin{qbox}[Q14. What is the difference between \texttt{interface} and
+\texttt{type}?]
+\textbf{Answer:} \texttt{interface} is open to declaration merging and is
+best for object shapes. \texttt{type} is closed and supports unions,
+intersections, and computed types. Convention: \texttt{interface} for public
+data shapes, \texttt{type} for unions and aliases.
+\end{qbox}
+
+\begin{qbox}[Q15. How do you handle runtime validation despite TypeScript?]
+\textbf{Answer:} TypeScript types are erased at runtime. Anything coming
+from outside the boundary (HTTP requests, environment variables, third-party
+APIs) is typed \texttt{unknown} and validated with \texttt{zod} before being
+trusted.
+\end{qbox}
+
+\section{React 19 and hooks}
+
+\begin{qbox}[Q16. What is new in React 19?]
+\textbf{Answer:} \textbf{Actions} (async transitions), the \texttt{useActionState}
+hook, \texttt{useOptimistic} for optimistic UI, automatic ref-as-prop, and
+the new \texttt{react-hooks/set-state-in-effect} ESLint rule.
+\end{qbox}
+
+\begin{qbox}[Q17. What does the \texttt{useActionState} hook do?]
+\textbf{Answer:} Wraps a form action with pending state and the last result.
+We don't yet use it; it would be a natural upgrade for the contact and
+registration forms.
+\end{qbox}
+
+\begin{qbox}[Q18. How does \texttt{useOptimistic} work?]
+\textbf{Answer:} Given a base state and an update function, returns a
+optimistic copy that updates instantly, then reconciles when the async
+action completes. Used in the \texttt{UserRoleManager} for instant role
+switches.
+\end{qbox}
+
+\begin{qbox}[Q19. What are the Rules of Hooks?]
+\textbf{Answer:} (1) Only call hooks at the top level --- never inside
+loops, conditions, or nested functions. (2) Only call hooks from React
+functions (functional components or other hooks). Following them ensures the
+hook order is stable between renders.
+\end{qbox}
+
+\begin{qbox}[Q20. Why does ESLint flag \texttt{setState} inside
+\texttt{useEffect}?]
+\textbf{Answer:} React 19's lint warns about effects that synchronously
+mirror state because they often indicate the data should be modelled
+differently (e.g.\ computed during render). We suppress the warning in
+\texttt{ThemeProvider} and \texttt{Navbar} because we genuinely need to
+react to a side-effect (localStorage, route change).
+\end{qbox}
+
+\section{Prisma and database}
+
+\begin{qbox}[Q21. What is Prisma?]
+\textbf{Answer:} A TypeScript ORM that generates a fully typed client from
+a declarative schema. Migrations, type-safe queries, and an introspection
+engine for existing databases.
+\end{qbox}
+
+\begin{qbox}[Q22. Why is Prisma especially good with TypeScript?]
+\textbf{Answer:} It generates types for every model and query, so
+\texttt{prisma.user.findUnique(...)} is fully typed end-to-end. You cannot
+misspell a field name or pass a string where an enum is expected.
+\end{qbox}
+
+\begin{qbox}[Q23. What does \texttt{PrismaNeon} do?]
+\textbf{Answer:} It's the Prisma driver adapter for Neon serverless
+Postgres. It speaks the WebSocket protocol so it works in edge runtimes and
+serverless functions where the traditional TCP driver cannot.
+\end{qbox}
+
+\begin{qbox}[Q24. Why cache the Prisma client?]
+\textbf{Answer:} In development, Next.js hot-reloads modules. Without
+caching, each reload creates a new client and exhausts the database
+connection pool. Stashing the client on \texttt{globalThis} survives reloads.
+\end{qbox}
+
+\begin{qbox}[Q25. How is the seed made idempotent?]
+\textbf{Answer:} Each \texttt{upsert} uses a unique key (email or slug) so
+re-running the seed doesn't create duplicates. Admin and settings rows use
+fixed IDs.
+\end{qbox}
+
+\begin{qbox}[Q26. What is the role of the \texttt{cuid} ID generator?]
+\textbf{Answer:} Generates short, URL-safe, time-sortable identifiers
+(\texttt{cm2a8x...}). Better than \texttt{auto-increment} for distributed
+systems because IDs can be generated without a database round trip.
+\end{qbox}
+
+\begin{qbox}[Q27. How do you paginate with Prisma?]
+\textbf{Answer:} \texttt{findMany({ skip, take, orderBy })} or cursor-based
+\texttt{cursor}. We use simple \texttt{orderBy} on most pages because the
+list lengths are small (10--50 items).
+\end{qbox}
+
+\section{NextAuth and security}
+
+\begin{qbox}[Q28. What is NextAuth (Auth.js)?]
+\textbf{Answer:} A complete authentication library for Next.js. Supports
+credentials, OAuth (Google, GitHub), email magic links, and database
+sessions. Handles CSRF, session rotation, and cookie management.
+\end{qbox}
+
+\begin{qbox}[Q29. Why JWT strategy instead of database sessions?]
+\textbf{Answer:} JWTs are stateless --- no database lookup on every request,
+better serverless performance. The trade-off: revocation requires a
+deny-list or short expiry.
+\end{qbox}
+
+\begin{qbox}[Q30. Why hash passwords with bcrypt?]
+\textbf{Answer:} Bcrypt is intentionally slow and includes a salt, defeating
+rainbow tables. The cost factor (we use 10) is a balance between brute-force
+resistance and CPU cost on a busy server.
+\end{qbox}
+
+\begin{qbox}[Q31. Where is the role check enforced?]
+\textbf{Answer:} Server-side, in two places: (a) every admin route handler
+calls \texttt{requireAdmin()} from \texttt{lib/auth.ts}; (b) the admin
+layout uses the same helper. The client UI hides admin links but never
+trusts the client.
+\end{qbox}
+
+\begin{qbox}[Q32. What is CSRF and how do we mitigate it?]
+\textbf{Answer:} Cross-Site Request Forgery: a malicious site submits a
+form to your server while the user is authenticated. Mitigations:
+NextAuth's built-in CSRF tokens on state-changing endpoints, the
+\texttt{SameSite=Lax} cookie attribute (the default for NextAuth cookies).
+\end{qbox}
+
+\begin{qbox}[Q33. How is \texttt{AUTH\_SECRET} used?]
+\textbf{Answer:} It is the symmetric key for signing and encrypting the
+JWTs. It must be at least 32 random bytes; we generate it with
+\texttt{openssl rand -base64 32}.
+\end{qbox}
+
+\begin{qbox}[Q34. Why is the contact form not authenticated?]
+\textbf{Answer:} Public visitors must be able to contact the department
+without creating an account. We validate with zod and rate-limit at the
+edge in production.
+\end{qbox}
+
+\section{Tailwind CSS v4}
+
+\begin{qbox}[Q35. What is Tailwind CSS?]
+\textbf{Answer:} A utility-first CSS framework. Instead of writing class
+names like \texttt{.card-large-blue}, you compose small utilities like
+\texttt{bg-blue-500 p-4 rounded-lg shadow} directly in the JSX.
+\end{qbox}
+
+\begin{qbox}[Q36. What is new in Tailwind v4?]
+\textbf{Answer:} CSS-first configuration via the \texttt{@theme} directive
+in CSS instead of \texttt{tailwind.config.js}. New engine written in Rust.
+Native support for \texttt{color-mix()} so opacity utilities like
+\texttt{bg-white/70} compile to a single CSS variable.
+\end{qbox}
+
+\begin{qbox}[Q37. How does Tailwind v4 generate the opacity variants?]
+\textbf{Answer:} It uses \texttt{color-mix(in oklab, var(--color-white) 70\%,
+transparent)} under the hood. So redefining \texttt{--color-white} changes
+the result for all opacity variants automatically.
+\end{qbox}
+
+\begin{qbox}[Q38. Why did the light-mode text look invisible?]
+\textbf{Answer:} The original components used \texttt{text-white/70},
+\texttt{bg-white/N}, etc. directly. In light mode, \texttt{white} is white
+--- invisible on a white background. The fix: remap \texttt{--color-white}
+in \texttt{:root} to a dark slate-ink colour, with the same overrides in
+\texttt{.dark} for true white.
+\end{qbox}
+
+\begin{qbox}[Q39. What are CSS custom properties?]
+\textbf{Answer:} Variables defined with \texttt{--name} that can be reused
+in CSS rules. Tailwind's \texttt{@theme} block exposes them as design
+tokens. The dark-mode override block re-binds the same variable names
+inside \texttt{.dark}.
+\end{qbox}
+
+\begin{qbox}[Q40. How is responsive design implemented?]
+\textbf{Answer:} Tailwind's breakpoint prefixes (\texttt{sm:}, \texttt{md:},
+\texttt{lg:}, \texttt{xl:}, \texttt{2xl:}). The default is mobile-first:
+styles apply at the breakpoint and above.
+\end{qbox}
+
+\section{API design}
+
+\begin{qbox}[Q41. What does REST stand for?]
+\textbf{Answer:} REpresentational State Transfer. An architectural style
+that uses HTTP verbs (GET, POST, PATCH, DELETE) and stateless requests
+identified by URL.
+\end{qbox}
+
+\begin{qbox}[Q42. Why does the project split public and admin API routes?]
+\textbf{Answer:} Public routes (\texttt{/api/news}) are read-only and
+cacheable; admin routes (\texttt{/api/admin/news}) are writeable and
+auth-gated. Splitting them lets us apply different security and caching
+policies per concern.
+\end{qbox}
+
+\begin{qbox}[Q43. What status code do you use for a validation error?]
+\textbf{Answer:} HTTP 400 (Bad Request) with a JSON body describing which
+fields failed. HTTP 409 (Conflict) for unique-key collisions. HTTP 401 for
+unauthenticated, HTTP 403 for forbidden.
+\end{qbox}
+
+\begin{qbox}[Q44. Why zod instead of class-validator or Joi?]
+\textbf{Answer:} Zod is TypeScript-first --- its inferred types match the
+runtime validators exactly. Joi is runtime-only; class-validator requires
+decorators and a non-trivial build step.
+\end{qbox}
+
+\begin{qbox}[Q45. What does \texttt{coerce.number()} do?]
+\textbf{Answer:} In a zod schema, coerces the input (typically a string from
+\texttt{FormData}) to a number before validating. Useful when the client
+sends fields as strings but the database expects numbers.
+\end{qbox}
+
+\section{Authentication and authorisation}
+
+\begin{qbox}[Q46. What is the difference between authentication and
+authorisation?]
+\textbf{Answer:} \textbf{Authentication}: who you are (login).
+\textbf{Authorisation}: what you can do (role check). Auth happens once at
+sign-in; authz happens on every request.
+\end{qbox}
+
+\begin{qbox}[Q47. How is \texttt{session.role} surfaced to client
+components?]
+\textbf{Answer:} Through the NextAuth \texttt{useSession()} hook on the
+client, or via \texttt{getServerSession(authOptions)} on the server. Both
+return the JWT decoded.
+\end{qbox}
+
+\begin{qbox}[Q48. What is the \texttt{CR} role?]
+\textbf{Answer:} \textbf{Class Representative} --- a student who has
+elevated permissions to upload materials and coordinate assignments for
+their section. Lower than \texttt{TEACHER}, higher than \texttt{STUDENT}.
+\end{qbox}
+
+\begin{qbox}[Q49. What is principle of least privilege?]
+\textbf{Answer:} Grant each user only the minimum permissions needed.
+A student cannot create notices; a CR cannot delete users; an admin
+can do everything.
+\end{qbox}
+
+\begin{qbox}[Q50. How would you add two-factor authentication?]
+\textbf{Answer:} Add a TOTP field on \texttt{User}, integrate a library
+like \texttt{otplib} into the credentials provider, and require a TOTP
+code after the password is verified.
+\end{qbox}
+
+\section{Database design}
+
+\begin{qbox}[Q51. Why 1--1 user/profile instead of stuffing fields into
+\texttt{User}?]
+\textbf{Answer:} Avoids null columns for users without a profile, keeps the
+\texttt{User} table lean for auth queries, and lets different roles have
+totally different fields without polluting one row.
+\end{qbox}
+
+\begin{qbox}[Q52. What is a foreign key cascade?]
+\textbf{Answer:} A rule that says ``when the parent row is deleted, delete
+the children too''. In Prisma: \texttt{onDelete: Cascade}. We use it on
+\texttt{Material} and \texttt{Submission} so deleting a \texttt{Course}
+cleans up its dependents.
+\end{qbox}
+
+\begin{qbox}[Q53. Why index \texttt{slug} and \texttt{email}?]
+\textbf{Answer:} Both are looked up by exact match on every page load.
+Without an index, the database does a sequential scan. With an index, the
+lookup is O(log n).
+\end{qbox}
+
+\begin{qbox}[Q54. What is normalisation?]
+\textbf{Answer:} Splitting data so each fact lives in exactly one place.
+The \texttt{Course} -- \texttt{Material} relation is normalised: course
+metadata isn't duplicated on every material.
+\end{qbox}
+
+\begin{qbox}[Q55. What is denormalisation and when is it OK?]
+\textbf{Answer:} Storing derived data to avoid a join. OK for read-heavy
+reports. We don't denormalise today because the join counts are tiny.
+\end{qbox}
+
+\section{Deployment and DevOps}
+
+\begin{qbox}[Q56. What is serverless?]
+\textbf{Answer:} A model where the cloud provider runs your code on demand
+and bills per invocation, not per server-hour. Neon + Vercel is a
+serverless stack: no servers to manage, scales to zero when idle.
+\end{qbox}
+
+\begin{qbox}[Q57. What is the cold start problem?]
+\textbf{Answer:} Serverless functions that haven't been called recently
+take longer to spin up. Mitigations: keep the function warm with periodic
+pings, minimise the dependency bundle, use the Vercel edge runtime.
+\end{qbox}
+
+\begin{qbox}[Q58. What is CI/CD?]
+\textbf{Answer:} \textbf{Continuous Integration}: every push runs automated
+tests. \textbf{Continuous Deployment}: every successful push auto-deploys.
+Our \texttt{checkup} script is a manual equivalent: \texttt{tsc + eslint +
+prisma validate + next build}.
+\end{qbox}
+
+\begin{qbox}[Q59. What is a health check endpoint?]
+\textbf{Answer:} A URL that returns 200 if the service is alive. Our
+\texttt{/api/health} (if added) would query the database and return counts.
+Today, \texttt{scripts/db-smoke.cjs} is a script-form health check.
+\end{qbox}
+
+\begin{qbox}[Q60. How would you add logging?]
+\textbf{Answer:} Use \texttt{pino} or \texttt{winston} server-side, ship
+logs to a hosted service (Datadog, Logtail, or Vercel logs), and add a
+request-id header to correlate logs across a single request.
+\end{qbox}
+
+\section{Accessibility and SEO}
+
+\begin{qbox}[Q61. What is web accessibility?]
+\textbf{Answer:} Designing and coding so that people with disabilities can
+use the site. Includes keyboard navigation, screen-reader support
+(\texttt{aria-label}, semantic HTML), sufficient contrast, and
+\texttt{prefers-reduced-motion} respect.
+\end{qbox}
+
+\begin{qbox}[Q62. What does \texttt{aria-label} do?]
+\textbf{Answer:} Provides an accessible name to assistive technology when
+the visible text alone is insufficient (e.g.\ an icon-only button). Our
+theme toggle uses it: \texttt{aria-label="Toggle theme"}.
+\end{qbox}
+
+\begin{qbox}[Q63. How do you make an image accessible?]
+\textbf{Answer:} Provide \texttt{alt} text describing the content, use
+\texttt{next/image} (which requires alt), and never write
+\texttt{alt=""}\ unless the image is decorative.
+\end{qbox}
+
+\begin{qbox}[Q64. What is semantic HTML?]
+\textbf{Answer:} Using the right element for the job (\texttt{<button>}
+for actions, \texttt{<a>} for navigation, \texttt{<main>} for the main
+content, \texttt{<nav>} for menus). Helps screen readers and improves SEO.
+\end{qbox}
+
+\begin{qbox}[Q65. What is SEO?]
+\textbf{Answer:} \textbf{Search Engine Optimisation}: making the site
+discoverable. Server-rendered HTML (which we have), meta tags,
+\texttt{og:} tags for social sharing, and a sitemap help.
+\end{qbox}
+
+\begin{qbox}[Q66. What are Core Web Vitals?]
+\textbf{Answer:} Google's quality metrics: \textbf{LCP} (Largest Contentful
+Paint), \textbf{INP} (Interaction to Next Paint), \textbf{CLS} (Cumulative
+Layout Shift). Server-rendered, image-optimised pages with minimal
+JavaScript hit them well.
+\end{qbox}
+
+\begin{qbox}[Q67. How does \texttt{next/image} improve CLS?]
+\textbf{Answer:} It reserves space for the image before it loads, so the
+layout doesn't shift when the image arrives.
+\end{qbox}
+
+\section{Performance}
+
+\begin{qbox}[Q68. Why are React Server Components faster than client
+components?]
+\textbf{Answer:} They ship zero JavaScript. The HTML arrives pre-rendered;
+no hydration needed for static parts.
+\end{qbox}
+
+\begin{qbox}[Q69. What is code-splitting?]
+\textbf{Answer:} Breaking the bundle into chunks so the browser only
+downloads the code needed for the current route. Next.js does this
+automatically per page.
+\end{qbox}
+
+\begin{qbox}[Q70. What is tree-shaking?]
+\textbf{Answer:} Removing unused exports from the final bundle. Webpack and
+Turbopack both do this for ES modules.
+\end{qbox}
+
+\begin{qbox}[Q71. How do you avoid an N+1 query?]
+\textbf{Answer:} Use \texttt{include} (Prisma) or \texttt{select} to fetch
+related rows in one query. Our admin dashboard uses \texttt{Promise.all}
+to fetch all counts in parallel.
+\end{qbox}
+
+\begin{qbox}[Q72. What is caching?]
+\textbf{Answer:} Storing the result of an expensive operation and reusing
+it. Levels: in-memory, HTTP cache, CDN edge. Static pages are the ultimate
+cache.
+\end{qbox}
+
+\begin{qbox}[Q73. What is a CDN?]
+\textbf{Answer:} \textbf{Content Delivery Network}: a global network of
+edge servers that serve static assets from the location closest to the
+user. Vercel ships with a CDN by default.
+\end{qbox}
+
+\section{Design decisions}
+
+\begin{qbox}[Q74. Why glassmorphism?]
+\textbf{Answer:} It evokes the modern, high-tech feeling that suits a CSE
+department, while staying readable. Implemented with \texttt{backdrop-filter:
+blur} and translucent surfaces.
+\end{qbox}
+
+\begin{qbox}[Q75. Why a single \texttt{src/lib} folder instead of feature
+folders?]
+\textbf{Answer:} The shared utilities are small (\textasciitilde{} 200 LOC
+across four files) and feature folders would create as many directories as
+features. A flat \texttt{lib} keeps discovery fast.
+\end{qbox}
+
+\begin{qbox}[Q76. Why lucide-react instead of Font Awesome?]
+\textbf{Answer:} Lucide is tree-shakeable (one icon = one import), open
+source, and ships TypeScript types. Font Awesome requires either an
+external CDN or a heavier bundled SVG sprite.
+\end{qbox}
+
+\begin{qbox}[Q77. Why a single \texttt{SystemSettings} row instead of an
+env file?]
+\textbf{Answer:} The chair's photo, message, and department phone change
+without redeploy. Letting the admin edit them in the CMS is faster than
+shipping a new build.
+\end{qbox}
+
+\begin{qbox}[Q78. Why \texttt{react-hot-toast}?]
+\textbf{Answer:} It is the smallest, simplest toast library with no
+configuration required. We use it to confirm every admin CRUD operation.
+\end{qbox}
+
+\section{Troubleshooting and operations}
+
+\begin{qbox}[Q79. The build works but the site shows a runtime error. How do
+you debug?]
+\textbf{Answer:} Check the browser console and the Vercel function logs.
+For data-related errors, wrap the query in a \texttt{try/catch} and log the
+error. For Next.js, the overlay shows the error and stack trace in dev.
+\end{qbox}
+
+\begin{qbox}[Q80. How do you handle a database connection storm?]
+\textbf{Answer:} Neon's WebSocket pooler caps connections. We also cache
+the Prisma client on \texttt{globalThis} in dev and use \texttt{findUnique}
+(cheaper than \texttt{findFirst}) where possible.
+\end{qbox}
+
+\begin{qbox}[Q81. How do you roll back a bad deploy?]
+\textbf{Answer:} Vercel keeps every deploy. Click ``Promote to Production''
+on a previous deploy, or use \texttt{vercel rollback}. Database migrations
+are trickier --- we use \texttt{prisma migrate resolve --rolled-back} and
+manually fix.
+\end{qbox}
+
+\begin{qbox}[Q82. How do you handle a corrupted session?]
+\textbf{Answer:} Sign-out clears the cookie; the user signs back in.
+NextAuth's JWT strategy means no server-side cleanup is needed.
+\end{qbox}
+
+\begin{qbox}[Q83. What happens if \texttt{AUTH\_SECRET} changes?]
+\textbf{Answer:} All existing JWTs become invalid. Users are silently
+signed out on next request. To migrate, support both secrets during the
+transition window.
+\end{qbox}
+
+\section{Testing and quality assurance}
+
+\begin{qbox}[Q84. What kinds of tests do you have?]
+\textbf{Answer:} Type-checking (\texttt{tsc}), linting (\texttt{eslint}),
+schema validation (\texttt{prisma validate}), production build
+(\texttt{next build}), and a manual test plan in \texttt{TESTING.md}.
+Unit/integration tests would be the next layer to add.
+\end{qbox}
+
+\begin{qbox}[Q85. What is the testing pyramid?]
+\textbf{Answer:} Many unit tests, fewer integration tests, very few
+end-to-end tests. The shape reflects speed and reliability: unit tests are
+fast and isolated; E2E tests are slow and flaky.
+\end{qbox}
+
+\begin{qbox}[Q86. What is regression testing?]
+\textbf{Answer:} Re-running existing tests after a change to ensure nothing
+broke. Our \texttt{checkup} script is a regression gate before each
+submission.
+\end{qbox}
+
+\begin{qbox}[Q87. Why no automated browser tests today?]
+\textbf{Answer:} Time budget. The manual test plan covers the 15 critical
+flows. Playwright would be the natural next step --- it has a Next.js
+starter and works headless in CI.
+\end{qbox}
+
+\section{Project-specific}
+
+\begin{qbox}[Q88. What was the hardest problem you solved?]
+\textbf{Answer:} The light-mode invisible-text problem. Twenty-five
+components used \texttt{text-white}, \texttt{bg-white/N}, etc. We fixed it
+in a single CSS file by remapping \texttt{--color-white} for the light
+palette --- Tailwind v4's \texttt{color-mix()} engine propagated the fix
+to every opacity variant automatically.
+\end{qbox}
+
+\begin{qbox}[Q89. Why is the admin role so powerful?]
+\textbf{Answer:} By design --- the department IT staff is small and one
+admin manages everything. If we ever need to delegate, the \texttt{Role}
+enum is the only place to extend.
+\end{qbox}
+
+\begin{qbox}[Q90. What is the difference between \texttt{Promise.all} and
+\texttt{Promise.allSettled}?]
+\textbf{Answer:} \texttt{all} rejects if any promise rejects.
+\texttt{allSettled} waits for every promise to either fulfil or reject and
+returns an array of outcomes. We use \texttt{all} because any failure on
+the home page should fail the whole page render.
+\end{qbox}
+
+\begin{qbox}[Q91. How are slug-based URLs generated?]
+\textbf{Answer:} \texttt{news/[slug]} uses a unique slug stored on the
+\texttt{News} row. The admin form lets the user enter a slug or auto-derives
+it from the title via \texttt{slugify()}.
+\end{qbox}
+
+\begin{qbox}[Q92. How does the carousel auto-advance?]
+\textbf{Answer:} A \texttt{useEffect} schedules a \texttt{setInterval} that
+increments the active index modulo the length. The interval is cleared on
+unmount. \texttt{prefers-reduced-motion} disables auto-advance.
+\end{qbox}
+
+\begin{qbox}[Q93. How is the theme persisted?]
+\textbf{Answer:} On every toggle, the new theme is written to
+\texttt{localStorage.theme} and applied via \texttt{html.classList}. A
+pre-paint \texttt{<script>} in \texttt{ThemeScript} reads the value before
+React hydrates, eliminating the flash.
+\end{qbox}
+
+\begin{qbox}[Q94. What is the maintenance mode flag?]
+\textbf{Answer:} A boolean on \texttt{SystemSettings}. When true, the
+root layout renders a maintenance banner. We use it during seed and
+deployment windows.
+\end{qbox}
+
+\begin{qbox}[Q95. How would you add a ``search'' feature?]
+\textbf{Answer:} Add a Prisma full-text index (Postgres \texttt{tsvector})
+or use the hosted Algolia / Typesense service. The home page search bar
+becomes a client component hitting a new \texttt{/api/search} endpoint.
+\end{qbox}
+
+\begin{qbox}[Q96. How would you add multi-language support?]
+\textbf{Answer:} Use \texttt{next-intl} for translations, wrap the layout
+in the locale provider, store the chosen locale in a cookie, and add a
+locale switcher to the navbar. The Prisma models already include Bangla
+characters where needed.
+\end{qbox}
+
+\begin{qbox}[Q97. What if the database goes down?]
+\textbf{Answer:} The public pages will fail to render and Next.js will
+return a 500. We would enable maintenance mode and restore from Neon
+point-in-time recovery. Caching the home page in the CDN would mask
+short outages.
+\end{qbox}
+
+\begin{qbox}[Q98. What did you learn from this project?]
+\textbf{Answer:} Three big lessons: (1) single-file CSS fixes scale
+better than per-component patches; (2) idempotent seeds save hours during
+demonstrations; (3) server components remove a category of bugs because
+the data fetch happens in the same environment as the render.
+\end{qbox}
+
+\begin{qbox}[Q99. What is your favourite feature? Why?]
+\textbf{Answer:} The role-aware admin dashboard --- 12 live counters from
+the database, content-health warnings that flag faculty without photos and
+courses without syllabi, and the recent-activity feed. It demonstrates
+that a thin layer of \texttt{Promise.all} + Prisma queries gives the admin
+genuinely useful situational awareness without writing a single chart
+library.
+\end{qbox}
+
+\begin{qbox}[Q100. What would you do differently if you started again?]
+\textbf{Answer:} Adopt server actions earlier (less API route boilerplate),
+add Playwright tests from day one, and pick Algolia (or similar) for search
+instead of leaving it as a roadmap item. The CSS theme override pattern,
+though, was a late discovery that I'd apply from the start.
+\end{qbox}
+
+% =====================================================================
+\chapter{Cheat Sheet}
+% =====================================================================
+
+\section{If they ask \ldots\ say \ldots}
+
+\begin{itemize}[leftmargin=2em]
+  \item \textbf{``Why Next.js?''} \emph{Because it removes the boilerplate
+        of Webpack + SSR + routing, gives us React Server Components for
+        free, and deploys to Vercel in one click.}
+  \item \textbf{``Why Prisma?''} \emph{Fully typed client, generates
+        migrations, supports edge adapters like Neon.}
+  \item \textbf{``Why Tailwind?''} \emph{Utility-first, no naming
+        arguments, tree-shakes unused classes. Tailwind v4's CSS-first
+        config means we could fix a systemic colour bug in a single
+        file.}
+  \item \textbf{``Why NextAuth?''} \emph{It handles CSRF, cookies, JWTs,
+        and session rotation. We extend the JWT with the user's role so
+        authorisation is one lookup.}
+  \item \textbf{``Why PostgreSQL?} \emph{We need joins, full-text search,
+        and relational integrity. Neon gives us all of that on a
+        serverless plan.}
+  \item \textbf{``Why server components?} \emph{Zero JavaScript shipped,
+        direct database access, faster TTFB, better SEO.}
+  \item \textbf{``What is \texttt{requireAdmin}?} \emph{A server helper
+        that reads the session, throws if the user is not an admin, and
+        is called at the top of every admin route.}
+  \item \textbf{``How did you fix the white-mode bug?} \emph{I remapped
+        Tailwind's \texttt{--color-white} CSS variable inside the
+        \texttt{:root} block. Tailwind v4 uses \texttt{color-mix} so all
+        opacity variants update automatically.}
+  \item \textbf{``What is your biggest limitation?} \emph{No native mobile
+        app, no payments, no email notifications. All three are roadmap
+        items.}
+  \item \textbf{``How long did this take?} \emph{One semester, four
+        developers, with two weeks for the CMS layer and two weeks for
+        polish and deployment.}
+\end{itemize}
+
+\section{Memorise these numbers}
+
+\begin{itemize}[leftmargin=2em]
+  \item \textbf{48} --- total routes (15 public, 16 admin, 2 auth, 1
+        dashboard, plus API routes).
+  \item \textbf{13} --- content entities (Notice, Event, News,
+        Achievement, Program, Course, Faculty, Alumni, Research,
+        ResearchArea, Gallery, Assignment, Submission, plus the
+        SystemSettings singleton).
+  \item \textbf{4} --- user roles (Student, CR, Teacher, Admin).
+  \item \textbf{6} --- research areas (Six colourful thematic clusters
+        on \texttt{/research/areas}).
+  \item \textbf{155} --- credits for the UG program.
+  \item \textbf{36} --- credits for the PG program.
+  \item \textbf{10} --- bcrypt salt rounds.
+  \item \textbf{0} --- ESLint warnings, TypeScript errors, and build
+        errors at submission time.
+\end{itemize}
+
+\section{Panic button phrases}
+
+If you don't know an answer:
+
+\begin{itemize}[leftmargin=2em]
+  \item ``I don't know the exact answer, but I would check the
+        \texttt{...} file / run \texttt{npx prisma studio} / look at the
+        Vercel function logs to find out.''
+  \item ``I prioritised \texttt{X} because of \texttt{Y} trade-off;
+        \texttt{Z} is a known limitation and would be the first thing I
+        add next iteration.''
+  \item ``That's a great question --- let me show you the relevant
+        section in \texttt{project-book.tex} so we can discuss it
+        concretely.''
+\end{itemize}
+
+% =====================================================================
+\chapter{Project-specific Q\&A}
+% =====================================================================
+
+This chapter is the one to memorise for this viva. The questions here are
+drawn directly from the code, the schema, and the deployment pipeline of
+\emph{this} project --- not from generic Next.js or PostgreSQL knowledge.
+
+\section{Database and schema}
+
+\begin{qbox}[PSQ-1. Why did you split the schema into five clusters
+(Identity, Academic, Communication, Showcase, System)?]
+\textbf{Answer:} Each cluster groups tables by the product surface they
+back. Identity (User, StudentProfile, TeacherProfile) authenticates and
+authorises; Academic (Course, Material, Assignment, Submission) supports
+the classroom; Communication (Notice, Event, News) drives the homepage
+feed; Showcase (Achievement, Alumni, Research, ResearchArea, Gallery,
+Program) markets the department; and System (SystemSettings) holds the
+singleton configuration row. Clustering makes `prisma/seed.ts` readable
+and lets us reason about which entities share indexes.
+\end{qbox}
+
+\begin{qbox}[PSQ-2. Why a singleton \texttt{SystemSettings} row?]
+\textbf{Answer:} The department's vision, mission, chairman's message,
+contact details, and feature flags are global copy that every public
+page reads. Putting them in a database row --- enforced unique by the
+seed --- means we can edit copy without a redeploy. We chose this over a
+JSON blob or env vars because the row is type-safe and editable from
+\texttt{/admin/settings} through the admin console.
+\end{qbox}
+
+\begin{qbox}[PSQ-3. Why composite indexes on
+\texttt{(pinned, publishedAt)} for Notice and News?]
+\textbf{Answer:} Every list view orders \emph{pinned first, then most
+recent}. A composite index on the two columns lets Postgres serve that
+ordering with a single B-tree scan --- no SORT step and no per-row
+table fetch. It is the single most important index for the public
+homepage.
+\end{qbox}
+
+\begin{qbox}[PSQ-4. Why \texttt{ON DELETE CASCADE} on every FK to
+\texttt{User}?]
+\textbf{Answer:} If a user is deleted, their notices, news, events,
+and submissions should not orphan. We trade referential safety for a
+slightly more aggressive delete semantics, but combined with the
+admin-only delete path, this is the right default for a content
+portal.
+\end{qbox}
+
+\begin{qbox}[PSQ-5. Why a single Prisma client across server and route
+handlers?]
+\textbf{Answer:} Next.js dev mode hot-reloads modules; a naive
+\texttt{new PrismaClient()} would create a new connection pool per
+reload and exhaust the database. We cache the client on
+\texttt{globalThis.prisma} in \texttt{src/lib/prisma.ts} so the pool is
+reused across reloads in dev and is unique in production.
+\end{qbox}
+
+\begin{qbox}[PSQ-6. Why the \texttt{PrismaNeon} adapter and not the
+default Postgres driver?]
+\textbf{Answer:} Neon serverless Postgres requires either a pooler URL
+or the WebSocket protocol. The \texttt{PrismaNeon} adapter uses the
+WebSocket pooler endpoint, which works in edge runtimes, and
+auto-closes connections between requests. The trade-off is a slight
+per-request handshake latency, which we pay to avoid idle-pool
+exhaustion on Vercel.
+\end{qbox}
+
+\begin{qbox}[PSQ-7. How do you guarantee seed idempotence?]
+\textbf{Answer:} \texttt{upsert} on every entity, keyed by a stable
+natural key (e.g.\ \texttt{notice.slug} or \texttt{user.email}). Running
+\texttt{npx tsx prisma/seed.ts} twice produces the same row counts; it
+is safe to include in the deploy pipeline.
+\end{qbox}
+
+\section{Authentication and authorisation}
+
+\begin{qbox}[PSQ-8. How does a login actually work end-to-end?]
+\textbf{Answer:}
+\begin{enumerate}[leftmargin=1.5em]
+  \item The browser POSTs credentials to
+        \texttt{/api/auth/callback/credentials}.
+  \item NextAuth's \texttt{authorize} callback in
+        \texttt{src/lib/auth.ts} calls
+        \texttt{prisma.user.findUnique({ where: \{ email \}, include:
+        \{ password \} })} and \texttt{bcrypt.compare}.
+  \item On success, NextAuth mints a JWT containing
+        \texttt{id, email, role, image} and sets it as an HTTP-only
+        cookie.
+  \item Server components read the JWT via
+        \texttt{getServerSession(authOptions)}; route handlers use the
+        same helper.
+\end{enumerate}
+\end{qbox}
+
+\begin{qbox}[PSQ-9. What does \texttt{requireAdmin} do, and where is it
+called?]
+\textbf{Answer:} \texttt{requireAdmin} is a server helper that calls
+\texttt{getServerSession()}, throws a \texttt{NotFoundError} (which
+Next.js renders as a 404 to avoid leaking existence) if there is no
+session, and throws \texttt{ForbiddenError} if the user's role is not
+\texttt{ADMIN}. It is called at the top of every
+\texttt{src/app/admin/page.tsx} (server component) and every
+\texttt{src/app/api/admin/**} route handler. It also returns the
+session object so the caller can show the user's name.
+\end{qbox}
+
+\begin{qbox}[PSQ-10. Why JWT and not database sessions?]
+\textbf{Answer:} JWT removes one round-trip per request; the role is
+embedded directly in the token. We pay a small cost: revocation
+requires a token blacklist (not implemented yet) because a logged-out
+JWT is still cryptographically valid until it expires. We set the
+expiry to a short window and rotate on password change.
+\end{qbox}
+
+\begin{qbox}[PSQ-11. Why \texttt{bcryptjs} over the native
+\texttt{bcrypt}?]
+\textbf{Answer:} \texttt{bcrypt} is a native Node addon and requires a
+postinstall step that fails on some Vercel builds. \texttt{bcryptjs}
+is pure JavaScript and runs anywhere; the performance penalty is
+negligible because we only hash on the registration and login paths.
+\end{qbox}
+
+\begin{qbox}[PSQ-12. What stops a non-admin from calling an admin
+route handler directly?]
+\textbf{Answer:} Every admin route handler's first line calls
+\texttt{requireAdmin} or \texttt{requireUser}. If the session is
+missing or the role is wrong, the helper throws and Next.js returns a
+404 / 403. Client-side checks (hiding the admin link) are a UX
+convenience only; the server-side check is the real guard.
+\end{qbox}
+
+\section{Architecture and code structure}
+
+\begin{qbox}[PSQ-13. Why three route groups --- (public), (auth),
+(admin)?]
+\textbf{Answer:} Each group shares a layout: \texttt{(public)} uses the
+glass navbar + footer, \texttt{(auth)} uses a centred single-column
+layout, \texttt{(admin)} uses a sidebar with quick-add shortcuts. The
+parentheses mean the directory name is invisible in the URL, so
+\texttt{(auth)/login/page.tsx} still maps to \texttt{/login}.
+\end{qbox}
+
+\begin{qbox}[PSQ-14. Why server components for public pages and route
+handlers for admin writes?]
+\textbf{Answer:} Server components are zero-JS and can call Prisma
+directly; they are ideal for read-heavy public pages. Admin writes
+need \texttt{POST/PUT/DELETE} semantics, CSRF protection, and JSON
+responses --- all of which Next.js route handlers provide via the
+\texttt{Request}/\texttt{Response} Web standard.
+\end{qbox}
+
+\begin{qbox}[PSQ-15. How do you avoid the N+1 query problem on the
+homepage?]
+\textbf{Answer:} The homepage is one server component that calls
+\texttt{Promise.all([\\ prisma.notice.findMany(...),\\ prisma.event.findMany(...),\\
+prisma.news.findMany(...),\\ prisma.research.findMany(...),\\
+prisma.gallery.findMany(...),\\ prisma.systemSettings.findFirst()])}.
+Six parallel queries, one render pass.
+\end{qbox}
+
+\begin{qbox}[PSQ-16. What is the purpose of the
+\texttt{src/lib/validators.ts} file?]
+\textbf{Answer:} It defines twelve \texttt{zod} schemas that mirror the
+Prisma models. Every admin route handler parses its \texttt{FormData}
+or JSON body through the corresponding schema before touching the
+database. This single layer rejects malformed payloads (e.g.\ a
+notice with no title or a \texttt{Date} field with the wrong type)
+before they reach Prisma, where they would otherwise surface as
+runtime errors.
+\end{qbox}
+
+\begin{qbox}[PSQ-17. Why a custom \texttt{requireUser} helper that
+returns the user, not a boolean?]
+\textbf{Answer:} Because every caller needs the \texttt{id} or
+\texttt{role} afterwards. Returning the session object means the
+caller writes \texttt{const session = await requireUser();
+await prisma.<entity>.create(\{ data: \{ authorId: session.user.id \}\})}
+--- one line, no second lookup.
+\end{qbox}
+
+\section{UI, theme, and design system}
+
+\begin{qbox}[PSQ-18. How does the dark-mode toggle avoid the flash of
+incorrect theme?]
+\textbf{Answer:} \texttt{ThemeScript.tsx} emits an inline \texttt{<script>}
+in \texttt{<head>} that reads \texttt{localStorage.theme} and adds or
+removes the \texttt{.dark} class on \texttt{<html>} \emph{before}
+React hydrates. Because the script is in \texttt{<head>}, it runs
+before the body is parsed, so the first painted frame is in the
+correct theme.
+\end{qbox}
+
+\begin{qbox}[PSQ-19. What is the CSS palette-override pattern you used
+to fix the white-on-white bug?]
+\textbf{Answer:} Tailwind v4 compiles every utility (including
+\texttt{text-white/70}) from the underlying CSS variable
+\texttt{--color-white}. We redefined \texttt{--color-white} inside
+\texttt{:root} to the dark ink colour. Because Tailwind uses
+\texttt{color-mix(in srgb, var(--color-white) X\%, transparent)} for
+opacity variants, every \texttt{text-white/N} utility automatically
+renders dark ink in light mode and real white in dark mode --- without
+touching a single component.
+\end{qbox}
+
+\begin{qbox}[PSQ-20. What does \texttt{.glass-card} actually do?]
+\textbf{Answer:} It composes \texttt{background: rgba(255,255,255,0.08)},
+\texttt{backdrop-filter: blur(18px)}, a 1-pixel translucent border, a
+subtle shadow, and rounded corners. In dark mode the alpha is
+reduced; in light mode we switch the rgba to a white tint with a
+subtle backdrop. The same utility class is reused on every card in
+the app.
+\end{qbox}
+
+\begin{qbox}[PSQ-21. Why use \texttt{lucide-react} and not an emoji or
+SVG sprite?]
+\textbf{Answer:} Lucide is a tree-shakable icon set: each icon is its
+own ESM import, and only the icons you use end up in the bundle. SVG
+sprites would force a single HTTP request for the whole sprite, and
+emojis are not styleable across platforms. Lucide also ships a
+React-native API (\texttt{<Mic size=\{18\} className="text-white/70"/>}).
+\end{qbox}
+
+\begin{qbox}[PSQ-22. Why use \texttt{react-hot-toast} and not a
+custom toast?]
+\textbf{Answer:} A11y: it manages \texttt{aria-live} regions correctly.
+Performance: it portals into a single DOM node, so toasts do not
+trigger React re-renders of the rest of the tree. Theming: it accepts
+\texttt{className} and resolves Tailwind classes for consistent
+glass-card styling.
+\end{qbox}
+
+\section{Performance and build}
+
+\begin{qbox}[PSQ-23. Why does the build report 48 routes?]
+\textbf{Answer:} 15 public pages, 2 auth pages, 12 admin pages, 1
+dashboard, and 16 API route handlers (some of which export multiple
+HTTP methods and so are counted once per method by the Next build
+report). The total reflects every URL the user can hit.
+\end{qbox}
+
+\begin{qbox}[PSQ-24. What does \texttt{Turbopack} give us over the
+default Webpack?]
+\textbf{Answer:} Turbopack is the Rust-based bundler Next 13+ ships.
+In our measurements, dev-server cold start dropped from 18 seconds
+to under 2, and incremental rebuilds are sub-100ms. Production builds
+use the same engine so the dev/prod behaviour matches.
+\end{qbox}
+
+\begin{qbox}[PSQ-25. Why is there no \texttt{loading.tsx} on every
+route?]
+\textbf{Answer:} We chose to keep server-rendered HTML for the public
+pages (no loading state needed --- the HTML is in the first byte) and
+to use route-level loading boundaries only on the admin pages, where
+the user is already authenticated and the perceived latency is
+acceptable.
+\end{qbox}
+
+\section{Testing, CI, and deployment}
+
+\begin{qbox}[PSQ-26. What is the \texttt{scripts/db-smoke.cjs} used
+for?]
+\textbf{Answer:} It is a standalone Node script that connects to the
+database using the same \texttt{DATABASE_URL} env var, runs
+\texttt{SELECT COUNT(*)} on every table, and prints the result. We
+include it as the post-deploy health check on Vercel: if the smoke
+script returns non-zero, the deploy is rolled back.
+\end{qbox}
+
+\begin{qbox}[PSQ-27. Why no end-to-end tests with Playwright or
+Cypress?]
+\textbf{Answer:} Time. We relied on \texttt{tsc --noEmit},
+\texttt{eslint}, \texttt{prisma validate}, the production build, and
+\texttt{TESTING.md} (15 public + 12 admin manual walkthroughs). Adding
+Playwright is the first item on the future-work list.
+\end{qbox}
+
+\begin{qbox}[PSQ-28. Why Vercel and not a VPS?]
+\textbf{Answer:} Vercel handles preview deploys per PR, automatic
+HTTPS, edge caching, and environment-variable management. A VPS would
+require us to manage Nginx, certificate renewal, and OS patching ---
+none of which is unique value-add for a department portal. The
+trade-off is vendor lock-in, mitigated by the fact that Next.js is
+deployable to any Node host.
+\end{qbox}
+
+\begin{qbox}[PSQ-29. What is \texttt{db push} vs \texttt{db migrate}?]
+\textbf{Answer:} \texttt{prisma db push} synchronises the schema
+\emph{without} writing migration files; it is the right choice for a
+small project with no historical migration requirement. \texttt{prisma
+migrate dev} generates versioned SQL migration files and is required
+for production-grade databases. We documented the migration path as
+a future-work item.
+\end{qbox}
+
+\begin{qbox}[PSQ-30. What would you change if you started over?]
+\textbf{Answer:} Adopt server actions earlier to remove API route
+boilerplate; add Playwright tests from day one; pick Algolia (or
+similar) for global search instead of leaving it as a roadmap item;
+and apply the CSS palette-override pattern from the first commit
+rather than discovering it three weeks in.
+\end{qbox}
+
+\end{document}

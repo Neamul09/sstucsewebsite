@@ -1,5 +1,5 @@
 import { prisma } from "@/lib/prisma";
-import { Trophy, Star, Target, GraduationCap, Award } from "lucide-react";
+import { Trophy, GraduationCap, Award } from "lucide-react";
 
 export default async function AchievementsPage() {
   const achievements = await prisma.achievement.findMany({
@@ -11,9 +11,10 @@ export default async function AchievementsPage() {
   return (
     <div className="container mx-auto px-4 py-12">
       <div className="text-center mb-16">
-        <h1 className="text-4xl font-outfit font-bold text-white mb-4 text-gradient">Hall of Fame</h1>
+        <h1 className="text-4xl font-outfit font-bold text-white mb-4 text-gradient">Achievements &amp; Awards</h1>
         <p className="text-muted-foreground max-w-2xl mx-auto">
-          Celebrating the exceptional milestones, competition victories, and research breakthroughs by our students and faculty.
+          A record of academic and extracurricular distinctions earned by
+          students and faculty of the Department of Computer Science &amp; Engineering.
         </p>
       </div>
 
@@ -24,7 +25,7 @@ export default async function AchievementsPage() {
             <div className="w-16 h-16 rounded-full bg-sst-gold/10 flex items-center justify-center mb-4">
               <Trophy className="w-8 h-8 text-sst-gold" />
             </div>
-            <h2 className="text-3xl font-outfit font-bold text-white uppercase tracking-wider">Departmental Triumphs</h2>
+            <h2 className="text-3xl font-outfit font-bold text-white uppercase tracking-wider">Notable Achievements</h2>
             <div className="w-24 h-1 bg-sst-gold rounded-full mt-4 opacity-50"></div>
           </div>
 
@@ -61,8 +62,12 @@ export default async function AchievementsPage() {
         {/* Static Milestone Footer */}
         <section className="text-center py-12 border-t border-white/10 mt-12 bg-white/[0.01] rounded-3xl">
           <GraduationCap className="w-12 h-12 text-white/20 mx-auto mb-4" />
-          <h2 className="text-2xl font-outfit font-bold text-white mb-2">Heritage of Success</h2>
-          <p className="text-muted-foreground">Continuing a legacy of excellence since the department's inception. Join the elite ranks of SSTU CSE.</p>
+          <h2 className="text-2xl font-outfit font-bold text-white mb-2">Academic Track Record</h2>
+          <p className="text-muted-foreground max-w-2xl mx-auto">
+            The Department maintains a consistent record of student participation
+            in national and international programming contests, research
+            publications, and industry internships since its establishment.
+          </p>
         </section>
       </div>
     </div>

@@ -1,13 +1,12 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { 
-  Users, 
-  Plus, 
-  Pencil, 
-  Trash2, 
-  Search, 
-  Loader2, 
+import {
+  Plus,
+  Pencil,
+  Trash2,
+  Search,
+  Loader2,
   ArrowLeft,
   GraduationCap,
   Building2,
@@ -51,7 +50,7 @@ export default function AdminAlumniManagement() {
       const res = await fetch("/api/admin/alumni");
       const data = await res.json();
       if (res.ok) setAlumni(data);
-    } catch (error) {
+    } catch {
       toast.error("Failed to load alumni");
     } finally {
       setLoading(false);
@@ -79,7 +78,7 @@ export default function AdminAlumniManagement() {
       } else {
         toast.error("Operation failed");
       }
-    } catch (error) {
+    } catch {
       toast.error("Error occurred");
     }
   };
@@ -95,7 +94,7 @@ export default function AdminAlumniManagement() {
       } else {
         toast.error("Delete failed");
       }
-    } catch (error) {
+    } catch {
       toast.error("Error occurred");
     }
   };
@@ -251,7 +250,7 @@ export default function AdminAlumniManagement() {
                   )}
                 </div>
                 {alum.story && (
-                  <p className="text-xs text-muted-foreground mt-4 line-clamp-3 italic">"{alum.story}"</p>
+                  <p className="text-xs text-muted-foreground mt-4 line-clamp-3 italic">&ldquo;{alum.story}&rdquo;</p>
                 )}
               </div>
             ))}

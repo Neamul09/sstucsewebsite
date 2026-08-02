@@ -47,7 +47,7 @@ export default function AdminEventManagement() {
       const res = await fetch("/api/admin/events");
       const data = await res.json();
       if (res.ok) setEvents(data);
-    } catch (error) {
+    } catch {
       toast.error("Failed to load events");
     } finally {
       setLoading(false);
@@ -68,7 +68,7 @@ export default function AdminEventManagement() {
         setFormData({ title: "", description: "", date: "", time: "", location: "", imageUrl: "", category: "GENERAL" });
         fetchEvents();
       }
-    } catch (error) {
+    } catch {
       toast.error("Failed to schedule event");
     }
   };
@@ -81,7 +81,7 @@ export default function AdminEventManagement() {
         toast.success("Event removed");
         fetchEvents();
       }
-    } catch (error) {
+    } catch {
       toast.error("Delete failed");
     }
   };

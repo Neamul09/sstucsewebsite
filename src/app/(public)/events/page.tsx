@@ -1,5 +1,6 @@
 import { prisma } from "@/lib/prisma";
 import { Calendar as CalendarIcon, MapPin, Clock } from "lucide-react";
+import Image from "next/image";
 
 export default async function EventsPage() {
   const events = await prisma.event.findMany({
@@ -15,7 +16,8 @@ export default async function EventsPage() {
       <div className="text-center mb-16">
         <h1 className="text-4xl font-outfit font-bold text-white mb-4">Department Events</h1>
         <p className="text-muted-foreground max-w-2xl mx-auto">
-          Join our upcoming tech fests, seminars, and workshops. Experience the vibrant culture of SSTU CSE.
+          A consolidated calendar of seminars, workshops, conferences, and
+          academic activities organized by the Department of Computer Science &amp; Engineering.
         </p>
       </div>
 
@@ -86,12 +88,12 @@ export default async function EventsPage() {
             <div className="grid sm:grid-cols-2 gap-4">
               {pastEvents.map((event) => (
                 <div key={event.id} className="glass-card rounded-xl p-2 cursor-pointer group">
-                  <div className="h-40 bg-white/5 rounded-lg mb-3 flex items-center justify-center overflow-hidden relative">
+                  <div className="relative h-40 bg-white/5 rounded-lg mb-3 flex items-center justify-center overflow-hidden">
                     <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity z-10 flex items-center justify-center">
                       <span className="text-white font-medium border border-white/30 px-4 py-2 rounded-full backdrop-blur-sm">View Details</span>
                     </div>
                     {event.imageUrl ? (
-                       <img src={event.imageUrl} alt={event.title} className="w-full h-full object-cover" />
+                       <Image src={event.imageUrl} alt={event.title} fill sizes="(max-width: 768px) 100vw, 50vw" className="object-cover" unoptimized />
                     ) : (
                        <span className="text-muted-foreground text-xs">{event.title}</span>
                     )}

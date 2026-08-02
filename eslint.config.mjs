@@ -12,6 +12,9 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Standalone Node scripts — they use CommonJS intentionally and are
+    // not part of the Next.js app, so the TS-ESLint rules don't apply.
+    "scripts/**",
   ]),
 ]);
 

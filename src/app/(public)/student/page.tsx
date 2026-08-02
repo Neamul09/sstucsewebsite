@@ -1,4 +1,4 @@
-import { BookOpen, Calendar, Download, FileText, Trophy, MapPin, ExternalLink } from "lucide-react";
+import { BookOpen, Calendar, Download, FileText, Trophy, ExternalLink } from "lucide-react";
 
 export default function StudentCornerPage() {
   return (
@@ -53,7 +53,7 @@ export default function StudentCornerPage() {
                 <div>
                   <h4 className="font-bold text-lg text-white group-hover:text-sst-teal transition-colors">ICPC Dhaka Regional 2025</h4>
                   <p className="text-sm text-sst-teal mb-2">Ranked 5th Nationwide</p>
-                  <p className="text-sm text-muted-foreground">SSTU CSE team "CodeCrafters" secured an outstanding position among 200+ universities.</p>
+                  <p className="text-sm text-muted-foreground">SSTU CSE team &quot;CodeCrafters&quot; secured an outstanding position among 200+ universities.</p>
                 </div>
               </div>
               <div className="w-full h-px bg-white/5"></div>

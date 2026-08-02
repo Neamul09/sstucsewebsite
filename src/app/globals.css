@@ -1,0 +1,306 @@
+@import "tailwindcss";
+
+/* -----------------------------------------------------------------------------
+ * Tailwind v4 design tokens — theme-aware via CSS custom properties.
+ * Light mode is the default; .dark class on <html> switches to dark.
+ * ---------------------------------------------------------------------------*/
+@theme {
+  /* Brand colors stay constant across themes */
+  --color-sst-teal: #14b8a6;
+  --color-sst-blue: #3b82f6;
+  --color-sst-gold: #fbbf24;
+
+  --font-outfit: "Outfit", ui-sans-serif, system-ui, -apple-system, "Segoe UI",
+    Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+
+  --radius: 0.75rem;
+
+  /* Semantic tokens — default to LIGHT */
+  --color-background: #ffffff;
+  --color-foreground: #0f172a;
+
+  --color-card: rgba(15, 23, 42, 0.03);
+  --color-card-foreground: #0f172a;
+
+  --color-popover: #ffffff;
+  --color-popover-foreground: #0f172a;
+
+  --color-primary: #0d9488;
+  --color-primary-foreground: #ffffff;
+
+  --color-secondary: rgba(15, 23, 42, 0.05);
+  --color-secondary-foreground: #0f172a;
+
+  --color-muted: rgba(15, 23, 42, 0.05);
+  --color-muted-foreground: #64748b;
+
+  --color-accent: rgba(20, 184, 166, 0.12);
+  --color-accent-foreground: #0d9488;
+
+  --color-destructive: #ef4444;
+  --color-destructive-foreground: #ffffff;
+
+  --color-border: rgba(15, 23, 42, 0.08);
+  --color-input: rgba(15, 23, 42, 0.06);
+  --color-ring: #14b8a6;
+
+  /* Soft surfaces / glass */
+  --color-surface: rgba(15, 23, 42, 0.035);
+  --color-surface-strong: rgba(15, 23, 42, 0.06);
+  --color-surface-border: rgba(15, 23, 42, 0.08);
+  --color-text-strong: #0f172a;
+  --color-text-soft: #334155;
+  --color-text-muted: #64748b;
+  --color-text-faint: #94a3b8;
+}
+
+/* -----------------------------------------------------------------------------
+ * Light-mode "white" re-mapping.
+ *
+ * The codebase was authored dark-first, so a huge number of components
+ * hard-code raw utilities like `text-white`, `text-white/70`,
+ * `bg-white/5`, `border-white/10`, `placeholder:text-white/20`, etc.
+ * In light mode those resolve to actual white on a white background and
+ * become invisible.
+ *
+ * To fix this systemically (without touching every component) we redefine
+ * Tailwind's `white` palette here in `:root`. Every `text-white`,
+ * `bg-white/N`, `border-white/N`, `divide-white/N`, `placeholder:text-white/N`,
+ * `ring-white/N`, `outline-white/N`, `accent-white/N`, `caret-white/N`,
+ * `fill-white/N`, `stroke-white/N`, `from-white/N`, `via-white/N`,
+ * `to-white/N`, `decoration-white/N`, `shadow-white/N`, `decoration-white/N`
+ * utility will now resolve to a dark ink color in light mode, and back to
+ * actual white under `.dark`. Components keep their original classes.
+ * ---------------------------------------------------------------------------*/
+:root {
+  /* text-white in light mode */
+  --color-white: #0f172a; /* slate-900 — high-contrast body ink */
+
+  /* Backgrounds — pale slate washes for "glass" surfaces */
+  --color-white-5:  rgb(15 23 42 / 0.04);
+  --color-white-10: rgb(15 23 42 / 0.06);
+  --color-white-20: rgb(15 23 42 / 0.08);
+  --color-white-30: rgb(15 23 42 / 0.12);
+  --color-white-40: rgb(15 23 42 / 0.16);
+  --color-white-50: rgb(15 23 42 / 0.22);
+  --color-white-60: rgb(15 23 42 / 0.30);
+  --color-white-70: rgb(15 23 42 / 0.45);
+  --color-white-80: rgb(15 23 42 / 0.60);
+  --color-white-90: rgb(15 23 42 / 0.75);
+  --color-white-95: rgb(15 23 42 / 0.88);
+  --color-white-100: #0f172a;
+}
+
+/* -----------------------------------------------------------------------------
+ * Dark theme overrides — set tokens only; tailwind picks them up via @theme.
+ * Under `.dark`, restore Tailwind's real white palette so dark visuals are
+ * identical to the previous design.
+ * ---------------------------------------------------------------------------*/
+.dark {
+  color-scheme: dark;
+
+  --color-white: #ffffff;
+  --color-white-5:  rgb(255 255 255 / 0.05);
+  --color-white-10: rgb(255 255 255 / 0.10);
+  --color-white-20: rgb(255 255 255 / 0.20);
+  --color-white-30: rgb(255 255 255 / 0.30);
+  --color-white-40: rgb(255 255 255 / 0.40);
+  --color-white-50: rgb(255 255 255 / 0.50);
+  --color-white-60: rgb(255 255 255 / 0.60);
+  --color-white-70: rgb(255 255 255 / 0.70);
+  --color-white-80: rgb(255 255 255 / 0.80);
+  --color-white-90: rgb(255 255 255 / 0.90);
+  --color-white-95: rgb(255 255 255 / 0.95);
+  --color-white-100: #ffffff;
+
+  --color-background: #050810;
+  --color-foreground: #f5f7fa;
+
+  --color-card: rgba(255, 255, 255, 0.04);
+  --color-card-foreground: #f5f7fa;
+
+  --color-popover: #0b1020;
+  --color-popover-foreground: #f5f7fa;
+
+  --color-secondary: rgba(255, 255, 255, 0.06);
+  --color-secondary-foreground: #f5f7fa;
+
+  --color-muted: rgba(255, 255, 255, 0.06);
+  --color-muted-foreground: #94a3b8;
+
+  --color-accent: rgba(20, 184, 166, 0.15);
+  --color-accent-foreground: #5eead4;
+
+  --color-border: rgba(255, 255, 255, 0.08);
+  --color-input: rgba(255, 255, 255, 0.06);
+
+  --color-surface: rgba(255, 255, 255, 0.04);
+  --color-surface-strong: rgba(255, 255, 255, 0.06);
+  --color-surface-border: rgba(255, 255, 255, 0.08);
+  --color-text-strong: #f5f7fa;
+  --color-text-soft: #cbd5e1;
+  --color-text-muted: #94a3b8;
+  --color-text-faint: #64748b;
+}
+
+/* Light mode default color scheme */
+:root {
+  color-scheme: light;
+}
+
+/* -----------------------------------------------------------------------------
+ * Base
+ * ---------------------------------------------------------------------------*/
+html,
+body {
+  background-color: var(--color-background);
+  color: var(--color-foreground);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  min-height: 100%;
+  transition: background-color 200ms ease, color 200ms ease;
+}
+
+body {
+  /* Ambient gradient blobs — softer in light mode for legibility. */
+  background:
+    radial-gradient(
+      1200px 600px at 10% -10%,
+      rgba(20, 184, 166, 0.14),
+      transparent 60%
+    ),
+    radial-gradient(
+      900px 500px at 90% 0%,
+      rgba(59, 130, 246, 0.10),
+      transparent 60%
+    ),
+    radial-gradient(
+      800px 600px at 50% 110%,
+      rgba(99, 102, 241, 0.08),
+      transparent 60%
+    ),
+    var(--color-background);
+  background-attachment: fixed;
+}
+
+.dark body {
+  background:
+    radial-gradient(
+      1200px 600px at 10% -10%,
+      rgba(20, 184, 166, 0.18),
+      transparent 60%
+    ),
+    radial-gradient(
+      900px 500px at 90% 0%,
+      rgba(59, 130, 246, 0.15),
+      transparent 60%
+    ),
+    radial-gradient(
+      800px 600px at 50% 110%,
+      rgba(99, 102, 241, 0.12),
+      transparent 60%
+    ),
+    var(--color-background);
+}
+
+::selection {
+  background-color: rgba(20, 184, 166, 0.35);
+  color: #ffffff;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-surface-strong);
+  border-radius: 8px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-surface-border);
+}
+
+/* -----------------------------------------------------------------------------
+ * Reusable utilities — theme-aware
+ * ---------------------------------------------------------------------------*/
+@utility glass-card {
+  background: var(--color-surface);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid var(--color-surface-border);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.04) inset,
+    0 30px 80px -20px rgba(15, 23, 42, 0.10);
+}
+
+.dark .glass-card,
+.dark [class~="glass-card"] {
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.04) inset,
+    0 30px 80px -20px rgba(0, 0, 0, 0.5);
+}
+
+@utility glass-elevated {
+  background: var(--color-surface-strong);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid var(--color-surface-border);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.06) inset,
+    0 40px 100px -30px rgba(15, 23, 42, 0.18);
+}
+
+.dark .glass-elevated,
+.dark [class~="glass-elevated"] {
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.06) inset,
+    0 40px 100px -30px rgba(0, 0, 0, 0.6);
+}
+
+@utility text-gradient {
+  background: linear-gradient(135deg, #5eead4 0%, #38bdf8 50%, #818cf8 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@utility text-gradient-warm {
+  background: linear-gradient(135deg, #fbbf24 0%, #f97316 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@utility font-outfit {
+  font-family: var(--font-outfit);
+  letter-spacing: -0.01em;
+}
+
+/* Subtle animated glow used on hero CTAs / featured cards. */
+@utility glow-teal {
+  box-shadow:
+    0 0 0 1px rgba(20, 184, 166, 0.4),
+    0 12px 40px -8px rgba(20, 184, 166, 0.45);
+}
+
+/* Reduced-motion users get plain styles. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* -----------------------------------------------------------------------------
+ * Visible focus rings (accessibility)
+ * ---------------------------------------------------------------------------*/
+:where(button, a, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--color-ring);
+  outline-offset: 2px;
+  border-radius: 0.5rem;
+}

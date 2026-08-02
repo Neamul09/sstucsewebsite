@@ -30,6 +30,7 @@ model User {
   teacherProfile TeacherProfile?
   materials      Material[]
   notices        Notice[]
+  newsItems      News[]
   assignments    Assignment[]
   submissions    Submission[]
 }
@@ -53,7 +54,8 @@ model TeacherProfile {
   officeHours       String?
   researchInterests String?
   publications      String? // Consider JSON or array for multiple
-  
+  imageUrl          String?
+
   user              User   @relation(fields: [userId], references: [id], onDelete: Cascade)
 }
 
@@ -139,6 +141,29 @@ model Alumni {
   createdAt   DateTime @default(now())
 }
 
+model Research {
+  id          String   @id @default(cuid())
+  title       String
+  description String
+  category    String?
+  imageUrl    String?
+  supervisor  String?
+  researchers String?
+  link        String?
+  featured    Boolean  @default(false)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Gallery {
+  id          String   @id @default(cuid())
+  imageUrl    String
+  title       String?
+  description String?
+  position    Int      @default(0)
+  createdAt   DateTime @default(now())
+}
+
 model SystemSettings {
   id               String  @id @default("global")
   departmentName   String  @default("SSTU CSE")
@@ -149,6 +174,72 @@ model SystemSettings {
   headDesignation  String? @default("Head of Department, CSE")
   headMessage      String?
   headImageUrl     String?
+  // About / Vision / Mission / History (SSTU CSE department)
+  aboutIntro       String?
+  visionText       String?
+  missionText      String?
+  historyText      String?
+  // Department contact info (footer + /contact)
+  phone            String? @default("+880-2-XXXXXXX")
+  address          String? @default("Department of Computer Science & Engineering, Sunamganj Science and Technology University, Sunamganj-3000, Bangladesh")
+  // Social
+  facebookUrl      String?
+  linkedinUrl      String?
+  youtubeUrl       String?
+}
+
+model Program {
+  id          String   @id @default(cuid())
+  level       String   // "Undergraduate" | "Postgraduate"
+  name        String   // "B.Sc. (Engg.) in Computer Science & Engineering"
+  shortName   String   // "B.Sc. Engg. in CSE"
+  duration    String   // "4 Years (8 Semesters)"
+  credits     Int?
+  description String
+  highlights  String?  // newline-separated bullets
+  imageUrl    String?
+  position    Int      @default(0)
+  published   Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model ResearchArea {
+  id          String   @id @default(cuid())
+  name        String   @unique // "Artificial Intelligence"
+  slug        String   @unique // "artificial-intelligence"
+  shortDesc   String
+  icon        String   @default("Atom") // lucide icon name
+  accentColor String   @default("text-sst-teal") // tailwind color class
+  published   Boolean  @default(true)
+  position    Int      @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+enum NewsCategory {
+  GENERAL
+  ACHIEVEMENT
+  RESEARCH
+  ACADEMIC
+  EVENT
+  PARTNERSHIP
+}
+
+model News {
+  id          String      @id @default(cuid())
+  title       String
+  slug        String      @unique
+  summary     String
+  body        String
+  category    NewsCategory @default(GENERAL)
+  imageUrl    String?
+  pinned      Boolean     @default(false)
+  authorId    String
+  publishedAt DateTime    @default(now())
+  createdAt   DateTime    @default(now())
+
+  author      User        @relation(fields: [authorId], references: [id], onDelete: Cascade)
 }
 
 

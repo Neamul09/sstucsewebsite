@@ -32,7 +32,7 @@ export default function RegisterPage() {
         const err = await res.json();
         setError(err.message || "Something went wrong");
       }
-    } catch (err) {
+    } catch {
       setError("Failed to register");
     } finally {
       setLoading(false);
