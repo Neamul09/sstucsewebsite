@@ -10,6 +10,29 @@
   --color-sst-blue: #3b82f6;
   --color-sst-gold: #fbbf24;
 
+  /* Theme-aware "white" palette.
+   * The codebase is dark-first and uses raw `text-white`, `bg-white/5`,
+   * `border-white/10`, `placeholder:text-white/20`, etc. heavily. To make
+   * these resolve correctly in BOTH light and dark mode we register the
+   * full Tailwind v4 alpha-scale here so utilities like `bg-white/5` exist.
+   * The actual color values are then re-defined per-theme below in
+   * `:root` (light) and `.dark` — so the SAME utility flips its meaning
+   * depending on which mode is active.
+   */
+  --color-white: #ffffff;
+  --color-white-5:  rgb(255 255 255 / 0.05);
+  --color-white-10: rgb(255 255 255 / 0.10);
+  --color-white-20: rgb(255 255 255 / 0.20);
+  --color-white-30: rgb(255 255 255 / 0.30);
+  --color-white-40: rgb(255 255 255 / 0.40);
+  --color-white-50: rgb(255 255 255 / 0.50);
+  --color-white-60: rgb(255 255 255 / 0.60);
+  --color-white-70: rgb(255 255 255 / 0.70);
+  --color-white-80: rgb(255 255 255 / 0.80);
+  --color-white-90: rgb(255 255 255 / 0.90);
+  --color-white-95: rgb(255 255 255 / 0.95);
+  --color-white-100: #ffffff;
+
   --font-outfit: "Outfit", ui-sans-serif, system-ui, -apple-system, "Segoe UI",
     Roboto, "Helvetica Neue", Arial, sans-serif;
   --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,

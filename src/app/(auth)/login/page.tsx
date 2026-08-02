@@ -87,7 +87,7 @@ function LoginForm() {
                 name="email"
                 required
                 className="w-full rounded-2xl border border-white/5 bg-white/[0.03] py-3.5 pl-12 pr-4 text-white placeholder:text-white/20 focus:border-sst-teal focus:bg-white/5 focus:outline-none focus:ring-4 focus:ring-sst-teal/10 transition-all"
-                placeholder="name@sst.edu"
+                placeholder="name@sstu.edu.bd"
               />
             </div>
           </div>
