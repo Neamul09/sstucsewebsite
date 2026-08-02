@@ -12,7 +12,9 @@ import {
   Newspaper,
   RefreshCw,
   Pin,
+  Link2,
 } from "lucide-react";
+import { slugify } from "@/lib/slugify";
 
 type News = {
   id: string;
@@ -69,14 +71,6 @@ export default function AdminNewsPage() {
   useEffect(() => {
     fetchAll();
   }, []);
-
-  const slugify = (s: string) =>
-    s
-      .toLowerCase()
-      .replace(/[^\w\s-]/g, "")
-      .trim()
-      .replace(/\s+/g, "-")
-      .slice(0, 120);
 
   const onCreate = async () => {
     setBusy(true);
@@ -295,11 +289,18 @@ function Form({
           />
         </Field>
         <Field label="Slug (auto from title)">
-          <input
-            value={d.slug ?? ""}
-            onChange={(e) => setDraft({ slug: e.target.value })}
-            className={inputCls}
-          />
+          <div className="space-y-1.5">
+            <input
+              value={d.slug ?? ""}
+              onChange={(e) => setDraft({ slug: e.target.value })}
+              placeholder={slugify(d.title || "") || "auto-generated-from-title"}
+              className={inputCls}
+            />
+            <p className="flex items-center gap-1.5 text-[10px] text-white/45 font-mono break-all">
+              <Link2 className="w-3 h-3 shrink-0" />
+              /news/{slugify((d.slug ?? "") || d.title || "") || "…"}
+            </p>
+          </div>
         </Field>
         <Field label="Category">
           <select

@@ -8,6 +8,7 @@ import {
   User,
 } from "lucide-react";
 import { prisma } from "@/lib/prisma";
+import { slugify } from "@/lib/slugify";
 
 export const dynamic = "force-dynamic";
 
@@ -22,10 +23,31 @@ const CATEGORY_LABEL: Record<string, string> = {
 
 async function loadNews(slug: string) {
   try {
-    return await prisma.news.findUnique({
-      where: { slug },
+    // Next.js 16 surfaces the raw URL-encoded segment, so decode first. Then
+    // try the slug as-received, then the slugified version. The second lookup
+    // fixes legacy rows where an admin entered "VC TEST" as a slug — the raw
+    // form won't match the route segment but the slugified form will.
+    const decoded = (() => {
+      try {
+        return decodeURIComponent(slug);
+      } catch {
+        return slug;
+      }
+    })();
+
+    const direct = await prisma.news.findUnique({
+      where: { slug: decoded },
       include: { author: { select: { name: true } } },
     });
+    if (direct) return direct;
+    const normalized = slugify(decoded);
+    if (normalized && normalized !== decoded) {
+      return await prisma.news.findUnique({
+        where: { slug: normalized },
+        include: { author: { select: { name: true } } },
+      });
+    }
+    return null;
   } catch {
     return null;
   }

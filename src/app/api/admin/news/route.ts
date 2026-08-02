@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { auth } from "@/lib/auth";
 import { NewsSchema } from "@/lib/validators";
+import { slugify } from "@/lib/slugify";
 
 export const runtime = "nodejs";
 
@@ -10,14 +11,6 @@ async function requireAdmin() {
   if (session?.user?.role !== "ADMIN") return null;
   return session;
 }
-
-const slugify = (s: string) =>
-  s
-    .toLowerCase()
-    .replace(/[^\w\s-]/g, "")
-    .trim()
-    .replace(/\s+/g, "-")
-    .slice(0, 120);
 
 export async function GET() {
   if (!(await requireAdmin()))
@@ -48,7 +41,11 @@ export async function POST(req: Request) {
       );
     }
     const d = parsed.data;
-    const slug = d.slug && d.slug.trim().length > 0 ? d.slug : slugify(d.title);
+    // Always normalize — never trust an admin-typed slug verbatim. If the
+    // field is empty we fall back to slugifying the title.
+    const rawSlug =
+      d.slug && d.slug.trim().length > 0 ? d.slug : d.title;
+    const slug = slugify(rawSlug);
     const publishedAt = d.publishedAt ? new Date(d.publishedAt) : new Date();
 
     const created = await prisma.news.create({
@@ -98,7 +95,9 @@ export async function PATCH(req: Request) {
         ...(d.publishedAt !== undefined && d.publishedAt
           ? { publishedAt: new Date(d.publishedAt) }
           : {}),
-        ...(d.slug && d.slug.trim().length > 0 ? { slug: d.slug } : {}),
+        ...(d.slug !== undefined
+          ? { slug: slugify(d.slug || "") || slugify(d.title || "") }
+          : {}),
       },
     });
     return NextResponse.json(updated);

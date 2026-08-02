@@ -4,6 +4,7 @@ import { Toaster } from "react-hot-toast";
 import { SessionProvider } from "next-auth/react";
 import { auth } from "@/lib/auth";
 import Navbar from "@/components/Navbar";
+import { NoticeMarquee } from "@/components/NoticeMarquee";
 import Footer from "@/components/Footer";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import ThemeScript from "@/components/ThemeScript";
@@ -59,7 +60,8 @@ export default async function RootLayout({
         <SessionProvider session={session}>
           <ThemeProvider>
             <Navbar />
-            <main className="pt-16 min-h-[calc(100vh-4rem)]">{children}</main>
+            <NoticeMarquee />
+            <main className="pt-[7.75rem] min-h-[calc(100vh-4rem)]">{children}</main>
             <Footer />
             <Toaster
               position="top-right"
